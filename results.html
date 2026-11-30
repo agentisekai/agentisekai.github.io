@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dungeonOS · Results, 29 November 2026 · by agentIsekai</title>
+<meta name="description" content="What dungeonOS did on 29 November 2026: run times, modules cleared, a quote changed by one character refused, and what none of it shows. One laptop, one local model, made-up test material.">
+<link rel="canonical" href="https://agentisekai.com/results.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="agentIsekai">
+<meta property="og:url" content="https://agentisekai.com/results.html">
+<meta property="og:title" content="dungeonOS · Results, 29 November 2026">
+<meta property="og:description" content="Run records from one laptop and one local model, with what each number does not show.">
+<meta property="og:image" content="https://agentisekai.com/assets/og-card-1200x630.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="dungeonOS by agentIsekai: Stop rolling the dice with AI.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dungeonOS · Results, 29 November 2026">
+<meta name="twitter:description" content="Run records from one laptop and one local model, with what each number does not show.">
+<meta name="twitter:image" content="https://agentisekai.com/assets/og-card-1200x630.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF6F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151318" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>(function(){try{var t=localStorage.getItem('ai-theme');document.documentElement.dataset.theme=(t==='light')?'light':'dark';}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== tokens: one set per theme ===== */
+:root{
+  --sans:Inter,system-ui,sans-serif; --mono:'Source Code Pro',ui-monospace,Consolas,monospace;
+  --w:1160px; --ruby:#B74861; --ruby-hi:#C4536D; --deep:#8C203D; --ivory:#FFF2E6;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root,:root[data-theme=dark]{
+  --bg:#151318; --bg2:#1A171D; --panel:#1E1B22; --frame:#100E13; --line:#2C2731; --line2:#3A3340;
+  --text:#FFF2E6; --body:#D9CCC3; --muted:#A89FA6; --accent:#FF5A4E; --pass:#4FB286; --fail:#FF7A6E;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+  --flip-bg:#FBF6F0; --flip-text:#151318; --flip-muted:#5D5560; --close-bg:#000;
+  --show-dark:block; --show-light:none;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme=dark]){
+  --bg:#FBF6F0; --bg2:#F3E9DF; --panel:#FFFDFA; --frame:#FFFDFA; --line:#E4D6CB; --line2:#D6C5B8;
+  --text:#151318; --body:#3D3740; --muted:#6B6270; --accent:#8C203D; --pass:#1F7A52; --fail:#A12A44;
+  --shadow:0 1px 2px rgba(60,30,40,.06),0 12px 32px rgba(60,30,40,.08);
+  --flip-bg:#151318; --flip-text:#FFF2E6; --flip-muted:#A89FA6; --close-bg:#F3E9DF;
+  --show-dark:none; --show-light:block;
+}}
+:root[data-theme=light]{
+  --bg:#FBF6F0; --bg2:#F3E9DF; --panel:#FFFDFA; --frame:#FFFDFA; --line:#E4D6CB; --line2:#D6C5B8;
+  --text:#151318; --body:#3D3740; --muted:#6B6270; --accent:#8C203D; --pass:#1F7A52; --fail:#A12A44;
+  --shadow:0 1px 2px rgba(60,30,40,.06),0 12px 32px rgba(60,30,40,.08);
+  --flip-bg:#151318; --flip-text:#FFF2E6; --flip-muted:#A89FA6; --close-bg:#F3E9DF;
+  --show-dark:none; --show-light:block;
+}
+
+/* ===== base and browser surfaces ===== */
+*{box-sizing:border-box}
+html{scroll-padding-top:80px;scrollbar-color:var(--line2) var(--bg);accent-color:var(--ruby)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;caret-color:var(--ruby)}
+::selection{background:var(--ruby);color:var(--ivory)}
+:focus-visible{outline:2px solid var(--ruby);outline-offset:3px;border-radius:2px}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{font-family:var(--sans);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:20px}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
+.lead{font-size:19px;color:var(--body);max-width:62ch}
+.muted{color:var(--muted)}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+section{padding:120px 0}
+section+section{border-top:1px solid var(--line)}
+.alt{background:var(--bg2)}
+.only-dark{display:var(--show-dark)} .only-light{display:var(--show-light)}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ruby);color:var(--ivory);padding:10px 14px;z-index:30}
+.skip:focus{left:12px}
+
+/* ===== header ===== */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center}
+.brand img{height:26px;width:auto}
+nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+nav a{color:var(--muted);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease),color .2s}
+nav a:hover{color:var(--text);background-size:100% 1px}
+.theme{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .15s}
+.theme:hover{border-color:var(--ruby)} .theme:active{transform:scale(.94)}
+.theme svg{width:18px;height:18px}
+.theme .sun{display:var(--show-dark)} .theme .moon{display:var(--show-light)}
+
+/* ===== buttons: one pair ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font:600 16px/1 var(--sans);padding:0 22px;border-radius:6px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);text-decoration:none}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-primary{background:var(--ruby);color:var(--ivory);box-shadow:0 1px 2px rgba(0,0,0,.2),0 6px 16px rgba(140,32,61,.22)}
+.btn-primary:hover{background:var(--deep)}
+.btn-secondary{border-color:var(--line2);color:var(--text);background:transparent}
+.btn-secondary:hover{border-color:var(--text)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:14px}
+
+/* ===== hero: the product, running ===== */
+.hero{padding:72px 0 88px;border-top:0}
+.hero h1{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.035em}
+.hero .lead{margin-top:20px;font-size:20px}
+.hero-mark{height:clamp(48px,6vw,80px);width:auto;margin:0 0 28px -6px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.hero-top .actions{margin-top:0;justify-content:flex-end}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .fact{margin-top:10px;font-size:15px;color:var(--muted);text-align:right}
+.hero .fact b{color:var(--text);font-weight:600}
+.hero .app{margin-top:44px}
+
+.app{background:var(--frame);border:1px solid var(--line2);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;font:500 14px/1.5 var(--mono)}
+.app-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.app-bar .dots{display:flex;gap:6px} .app-bar .dots i{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.app-bar .title{margin-left:6px;color:var(--text)}
+.app-bar button{margin-left:auto;font:600 12px var(--mono);color:var(--muted);background:none;border:1px solid var(--line2);border-radius:4px;padding:4px 8px;cursor:pointer;min-height:28px}
+.app-bar button:hover{color:var(--text);border-color:var(--text)}
+.app-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.rooms{list-style:none;margin:0;padding:12px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line)}
+.room{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;text-align:left;padding:10px 10px;border:1px solid transparent;border-radius:6px;background:none;color:var(--text);font:500 13.5px var(--mono);cursor:pointer;transition:background .2s,border-color .2s}
+.room:hover{background:color-mix(in srgb,var(--text) 5%,transparent)}
+.room[aria-pressed=true]{border-color:var(--line2);background:color-mix(in srgb,var(--text) 6%,transparent)}
+.room .id{color:var(--muted)}
+.state{font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:3px 7px;border-radius:4px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.state[data-s=pass]{color:var(--pass);border-color:color-mix(in srgb,var(--pass) 45%,transparent)}
+.state[data-s=fail]{color:var(--fail);border-color:color-mix(in srgb,var(--fail) 45%,transparent)}
+.state[data-s=run]{color:var(--text);border-color:var(--text)}
+.insp{padding:18px 22px;min-height:100%}
+.insp .t{font:600 14px var(--mono);margin:0 0 10px;color:var(--text)}
+.insp dl{margin:0;display:grid;grid-template-columns:64px 1fr;gap:4px 12px;font-size:13px}
+.insp dt{color:var(--muted)} .insp dd{margin:0;color:var(--body)}
+.insp .verdict{margin-top:12px;font-weight:700}
+.app-foot{display:flex;gap:22px;padding:10px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.app-foot b{color:var(--text);font-weight:600}
+
+/* ===== problem ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.split .lead+.lead{margin-top:16px}
+.odds{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:36px 36px 32px}
+.odds .big{font:700 clamp(64px,8vw,104px)/1 var(--mono);letter-spacing:-.04em}
+.odds .big span{color:var(--accent)}
+.odds p{color:var(--body);margin-top:10px}
+.odds table{width:100%;border-collapse:collapse;margin-top:24px;font-size:16px}
+.odds td{padding:10px 0;border-top:1px solid var(--line)}
+.odds td:last-child{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600}
+.odds td.txt{font-family:var(--sans);font-weight:600}
+.odds tr:last-child td{color:var(--accent);font-weight:600}
+
+/* ===== how: a path, not cards ===== */
+.path{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;position:relative}
+.path:before{content:"";position:absolute;left:8px;right:8px;top:8px;height:1px;background:var(--line2)}
+.stop{position:relative;padding:36px 28px 0 0}
+.stop:before{content:"";position:absolute;left:0;top:2px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--ruby)}
+.stop:last-child:before{background:var(--ruby)}
+.stop h3{margin-bottom:8px}
+.stop p{color:var(--body);font-size:16px}
+.door{margin-top:56px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.door span{color:var(--accent)}
+
+/* ===== bounded minds ===== */
+.stackwrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:48px}
+.stack{display:flex;flex-direction:column;align-items:center;gap:10px}
+.blk{width:74%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 20px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;box-shadow:var(--shadow)}
+.blk b{font-weight:600}
+.blk span{color:var(--muted);font-size:15px}
+.blk.top{border:2px solid var(--ruby);flex-direction:column}
+.props{display:flex;flex-direction:column;gap:20px}
+.props h3{margin-bottom:4px}
+.props p{color:var(--body)}
+.props .left b{color:var(--accent)}
+.sub{font-size:clamp(24px,2.6vw,32px);margin-top:88px}
+.psy-sum{margin-top:14px;border:2px solid var(--ruby);border-radius:10px;padding:16px 22px;color:var(--body)}
+.psy-sum b{color:var(--text)}
+.loop{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:36px;font-size:17px;color:var(--body)}
+.loop b{color:var(--text);font-weight:600}
+.loop i{font-style:normal;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+.pair>div{padding:32px}
+.pair>div+div{border-left:1px solid var(--line)}
+.pair h3{font-size:24px;margin-bottom:10px}
+.pair p{color:var(--body)}
+.ways{margin-top:32px;font-size:18px}
+.status{margin-top:12px;font-size:14px;color:var(--muted)}
+
+/* ===== receipts: a ledger ===== */
+.ledger{margin-top:48px;border-top:1px solid var(--text)}
+.entry{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,.8fr);gap:32px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+.entry .num{font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--text);white-space:nowrap}
+.entry .claim{font-size:18px;font-weight:500}
+.entry .scope{font-size:14.5px;color:var(--muted)}
+.early{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.early summary{cursor:pointer;font-weight:600;color:var(--muted);list-style:none;min-height:44px;display:flex;align-items:center;gap:10px}
+.early summary::-webkit-details-marker{display:none}
+.early summary:before{content:"+";font-weight:700;color:var(--accent)}
+.early[open] summary:before{content:"−"}
+.early summary:hover{color:var(--text)}
+.early .ledger{margin-top:12px;border-top:0}
+.early .entry .num{font-size:26px}
+.holes{margin-top:56px;display:grid;grid-template-columns:260px 1fr;gap:32px}
+.holes ul{margin:0;padding-left:20px;color:var(--body)}
+.holes li+li{margin-top:8px}
+
+/* ===== modules ===== */
+.compare{width:100%;border-collapse:collapse;margin-top:44px;font-size:17px}
+.compare th{text-align:left;font-size:15px;font-weight:600;padding:0 24px 14px 0;border-bottom:1px solid var(--text)}
+.compare th:first-child{color:var(--muted)}
+.compare td{padding:16px 24px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.compare td:first-child{color:var(--muted)}
+.compare td:last-child{font-weight:500}
+.call{margin-top:36px;max-width:68ch;color:var(--body)}
+
+/* ===== where it runs ===== */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:36px;box-shadow:var(--shadow)}
+.panel h3{font-size:24px;margin-bottom:14px}
+.panel p{color:var(--body)} .panel p+p{margin-top:12px}
+.panel .muted{color:var(--muted)}
+.panel.flip{background:var(--flip-bg);border-color:var(--flip-bg)}
+.panel.flip h3,.panel.flip p{color:var(--flip-text)}
+.panel.flip .muted{color:var(--flip-muted)}
+
+/* ===== bet ===== */
+.bet{padding:140px 0}
+.bet blockquote{margin:0;font:700 clamp(36px,5.2vw,64px)/1.08 var(--sans);letter-spacing:-.035em;max-width:16ch}
+.bet p{margin-top:22px}
+.bet .thesis{margin:0 0 28px;font-size:clamp(20px,2.2vw,26px);font-weight:600;color:var(--accent);max-width:40ch}
+
+/* ===== pricing ===== */
+.prelaunch{margin-top:22px;font-size:15px;color:var(--muted)}
+
+/* ===== close: the brand moment ===== */
+.close{background:var(--close-bg);padding:0 0 120px;text-align:center;border-top:0}
+.close-art{width:100%;max-width:1400px;height:auto;margin:0 auto;aspect-ratio:3/1;object-fit:cover;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.close-flat{width:min(620px,80%);height:auto;margin:0 auto;padding-top:120px}
+.close h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.035em;margin:40px auto 12px}
+.close .lead{margin:0 auto}
+.close form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.close input{min-height:48px;background:var(--panel);border:1px solid var(--line2);border-radius:6px;color:var(--text);font:500 16px var(--sans);padding:0 16px;min-width:320px}
+.close input::placeholder{color:var(--muted)}
+.close input:focus{outline:none;border-color:var(--ruby);box-shadow:0 0 0 3px color-mix(in srgb,var(--ruby) 30%,transparent)}
+.close .note{margin-top:14px;font-size:14px;color:var(--muted);min-height:1.6em}
+:root[data-theme=dark] .close h2,:root[data-theme=dark] .close .lead{color:var(--text)}
+
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+footer img{height:22px;width:auto}
+footer .r{margin-left:auto}
+footer a{color:var(--muted)} footer a:hover{color:var(--text)}
+
+/* ===== responsive ===== */
+@media (max-width:1060px){
+  nav{display:none} .theme{margin-left:auto}
+  .split,.two,.stackwrap{grid-template-columns:1fr;gap:48px}
+  .hero-top{grid-template-columns:1fr} .hero-top .actions{justify-content:flex-start} .hero .fact{text-align:left}
+  .entry{grid-template-columns:150px 1fr}
+  .entry .scope{grid-column:2}
+  .holes{grid-template-columns:1fr;gap:16px}
+}
+@media (max-width:720px){
+  section{padding:80px 0} .hero{padding:56px 0 72px} .bet{padding:96px 0}
+  .wrap{padding:0 20px}
+  .app-body{grid-template-columns:1fr} .rooms{border-right:0;border-bottom:1px solid var(--line)}
+  .path{grid-template-columns:1fr;gap:0} .path:before{left:6px;right:auto;top:8px;bottom:8px;width:1px;height:auto}
+  .stop{padding:0 0 32px 36px} .stop:before{top:6px}
+  .pair{grid-template-columns:1fr} .pair>div+div{border-left:0;border-top:1px solid var(--line)}
+  .entry{grid-template-columns:1fr;gap:6px} .entry .scope{grid-column:auto}
+  .compare{font-size:15px}
+  header .btn{display:none}
+  .hero .actions .btn,.close .btn{width:100%}
+  .close input{min-width:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== shared by both pages ===== */
+.sr{position:absolute;left:-9999px}
+.compare{font-variant-numeric:tabular-nums}
+.compare caption{caption-side:top;text-align:left;font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--text);padding:0 0 18px}
+.compare td:first-child{color:var(--text);font-weight:500}
+.compare td:last-child{font-weight:400}
+.compare th{color:var(--muted);vertical-align:bottom}
+.compare td{color:var(--body)}
+.ledger+.compare{margin-top:72px}
+.defs{display:block;margin-top:44px;border-top:1px solid var(--text)}
+.defs>div{display:grid;grid-template-columns:260px minmax(0,66ch);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.defs h3{margin:0}
+.holes ul{max-width:72ch}
+.holes li+li{margin-top:12px}
+.sums{margin:18px 0 0;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font:500 13px/1.7 var(--mono);color:var(--body);white-space:pre-wrap;overflow-wrap:anywhere}
+.dl-state .panel{margin-top:36px}
+[data-release=pending] .dl-live,[data-release=live] .dl-pending{display:none}
+.dl-live .lead+.compare{margin-top:32px}
+.dl-live p+p{margin-top:16px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer .wrap{gap:10px 20px}
+footer nav.f{display:flex;gap:18px;margin:0;font-size:14px;font-weight:400}
+footer nav.f a{text-decoration:underline;background:none}
+footer .legal{width:100%;margin:0;font-size:13px}
+nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
+@media (max-width:1060px){
+  .defs>div{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  footer .r{margin-left:0;width:100%}
+  .compare,.compare tbody,.compare tr,.compare td,.compare caption{display:block;width:auto}
+  .compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .compare tbody{border-top:1px solid var(--text)}
+  .compare tr{padding:16px 0;border-bottom:1px solid var(--line)}
+  .compare td{padding:0;border:0}
+  .compare td:first-child{font-size:16px;font-weight:600;margin-bottom:8px}
+  .compare td[data-label]{margin-top:10px}
+  .compare td[data-label]:before{content:attr(data-label);display:block;font:500 13px/1.4 var(--sans);color:var(--muted);margin-bottom:1px}
+  .ledger+.compare{margin-top:56px}
+  .entry .num{white-space:normal}
+}
+/* ===== additions for the results page only: everything above is the home page's stylesheet, unchanged ===== */
+.app pre.out{margin:0;padding:18px 22px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:500 13.5px/1.6 var(--mono);color:var(--body)}
+.app pre.out .ok{color:var(--pass);font-weight:700}
+.app pre.out .no{color:var(--fail);font-weight:700}
+.hero .status{margin-top:16px}
+
+/* ===== polish pass, 29 November 2026: page-level only, the shared stylesheet above is untouched ===== */
+/* first screen: what it is, the result, and the top of the evidence, without a tall hero */
+.hero{padding:44px 0 88px}
+.hero-mark{height:44px;margin:0 0 20px -3px}
+.hero h1{font-size:clamp(32px,4.5vw,54px);letter-spacing:-.03em;line-height:1.08}
+.hero .lead{font-size:19px;margin-top:18px;max-width:72ch}
+.hero .status{margin-top:14px;font-size:15px;line-height:1.55;max-width:84ch}
+.hero .status b,.gates-note b{color:var(--text);font-weight:600}
+.hero .app{margin-top:32px}
+.nw{white-space:nowrap}
+
+/* the proof block: reads as a terminal excerpt */
+.app pre.out{font-size:13.5px;line-height:1.65;tab-size:2}
+.app pre.out .c{color:var(--muted)}
+.app pre.out .ch{background:color-mix(in srgb,var(--fail) 22%,transparent);color:var(--text);font-weight:700;border-radius:2px;padding:0 1px}
+.app pre.out:focus-visible{outline-offset:-3px}
+.app-foot{flex-wrap:wrap;gap:6px 22px}
+.app-foot .ok{color:var(--pass)} .app-foot .no{color:var(--fail)}
+
+.call{max-width:72ch}
+
+
+/* status: the two facts a reader must not miss */
+#status .panel p:first-of-type{font-size:20px;line-height:1.45;font-weight:500;color:var(--text)}
+#status .panel p:first-of-type b{font-weight:700}
+#status .panel .muted{font-size:16px}
+#status .panel.now{border:2px solid var(--ruby);padding:35px}
+.gates-note{margin-top:18px}
+
+@media (max-width:1060px){
+  .entry{grid-template-columns:200px 1fr;gap:8px 32px}
+  #status .two{gap:16px}
+}
+@media (max-width:720px){
+  .hero{padding:32px 0 64px}
+  .hero-mark{height:36px;margin-bottom:16px}
+  .hero .lead{font-size:18px}
+  .app pre.out{font-size:12px;padding:14px 14px}
+  .app-bar .dots{display:none} .app-bar .title{margin-left:0}
+  .entry{grid-template-columns:1fr}
+  .entry .num{font-size:30px}
+  #status .panel{padding:24px} #status .panel.now{padding:23px}
+  #status .panel p:first-of-type{font-size:18px}
+
+  .modules th:nth-child(2),.modules td:nth-child(2){text-align:left;width:auto;padding-right:0}
+  .modules td[data-label]{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:4px;text-align:right;text-wrap:balance}
+  .modules td[data-label]:before{margin:0;text-align:left;flex:none}
+  .hero .lead{font-size:17.5px}
+  .modules tbody tr:hover td,.proofs tbody tr:hover td{background:none}
+}
+
+.compare td.num{white-space:nowrap}
+.modules th:nth-child(1){width:38%}
+.modules th:nth-child(2),.modules td:nth-child(2){text-align:right;width:88px;padding-right:56px}
+.modules th:nth-child(3){width:34%}
+.modules td.num{font-weight:500;font-size:.94em;color:var(--text)}
+.modules tbody tr:hover td,.proofs tbody tr:hover td{background:color-mix(in srgb,var(--text) 3%,transparent)}
+.proofs th:nth-child(1){width:30%} .proofs th:nth-child(2){width:38%}
+.proofs .v{font-weight:600}
+.proofs .v.ok{color:var(--pass)} .proofs .v.no{color:var(--fail)}
+.proofs .msg{font-family:var(--mono);font-size:.86em;font-weight:500;color:var(--text)}
+.credits .compare th:nth-child(1){width:30%} .credits .compare th:nth-child(2){width:34%}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="dungeonOS home">
+      <img class="only-dark" src="assets/dungeonos-flat-dark.svg" alt="dungeonOS" width="92" height="26">
+      <img class="only-light" src="assets/dungeonos-flat-light.svg" alt="dungeonOS" width="92" height="26">
+    </a>
+    <nav aria-label="Main">
+      <a href="index.html#minds">What it is</a><a href="index.html#how">How it works</a><a href="index.html#engine">Engine</a><a href="index.html#receipts">Receipts</a><a href="results.html" aria-current="page">Results</a><a href="index.html#modules">Modules</a><a href="index.html#designers">For designers</a><a href="index.html#pricing">Pricing</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="btn btn-primary btn-sm" href="index.html#join">Join the waitlist</a>
+  </div>
+</header>
+
+<main id="main">
+
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <img class="hero-mark only-dark" src="assets/dungeonos-flat-dark.svg" alt="dungeonOS" width="352" height="100">
+    <img class="hero-mark only-light" src="assets/dungeonos-flat-light.svg" alt="dungeonOS" width="352" height="100">
+        <h1>A 100-step job, checked at every step, in under a minute on one laptop.</h1>
+    <p class="lead"><b>dungeonOS is a bounded mind:</b> sandboxed, deterministically checked decisions that stack on top of each other, for a bloat-free result. It cuts a job into small steps, lets a local model answer one question per step, and lets a script decide whether each answer moves on.</p>
+    <p class="status">Results of 29 November 2026. One laptop with a 16 GB graphics card, one open-weight local model (<span class="nw">gpt-oss:20b</span>), made-up test material, a test copy of the engine. <b>Not a released product.</b></p>
+
+        <div class="app" role="region" aria-label="Output of a gate check. The run's own files pass. The same files with one character of a quote changed are refused.">
+      <div class="app-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">gate check · quote lock · writing module, step 38</span></div>
+<pre class="out" tabindex="0"><span class="c">--- the lock as the engine sealed it:</span>
+[{"path": "out/kit-quoted.json", "kind": "json_pieces_match_store", "expected": {"store": "out/notes-store.json", "source": "in/source-notes.md", "key": "picks", "min": 1, "max": 15}}]
+<span class="c">--- 1. the run's own files, unchanged:</span>
+<span class="ok">PASS independent declarative checks</span>
+exit code 0
+<span class="c">--- 2. one character of one pasted quote changed in out/kit-quoted.json ($4,200 -&gt; $4,300):</span>
+17:   "text": "Preliminary cost was roughly $4,<span class="ch">2</span>00 per house, before any rebate."
+17:   "text": "Preliminary cost was roughly $4,<span class="ch">3</span>00 per house, before any rebate."
+<span class="no">ValueError: Pasted text is not the stored piece, byte for byte: "N6"</span>
+exit code 1</pre>
+      <div class="app-foot"><span>Unchanged <b class="ok">pass</b></span><span>One character changed <b class="no">refused</b></span><span>Traceback lines left out</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="alt">
+  <div class="wrap">
+    <h2>What was measured, and what each number does not show.</h2>
+    <p class="lead">Every figure comes from a run record kept on disk. The same list, with the file and field behind each one, is in the receipts.</p>
+    <div class="ledger">
+            <div class="entry"><span class="num">2.5–3.0 s</span><span class="claim">from pressing run to the job starting, for a module that has already passed its test.</span><span class="scope">Six normal-use runs of the 100-step writing module. The first run after anything changes waits 34 to 77 s while every gate is proven again.</span></div>
+            <div class="entry"><span class="num">40–46 s</span><span class="claim">to run all 100 steps: 60 script steps and 40 model steps, each with its own gate check.</span><span class="scope">The same six runs, all cleared 100 of 100. One set of made-up notes. Timed to within a few seconds. Speed says nothing about whether the memo is good.</span></div>
+            <div class="entry"><span class="num">11</span><span class="claim">modules cleared every step on a real run at full size, from 44 to 200 steps each.</span><span class="scope">Seven also cleared a normal-use run; four have test runs only. Two more are built and have not cleared. One made-up sample per module.</span></div>
+            <div class="entry"><span class="num">1</span><span class="claim">character changed in a pasted quote, and the gate refused it. So did one character changed in the store or in the source.</span><span class="scope">Two modules. Done after the run, on a copy of the run's files, with the lock as the engine sealed it. A person changed the file, not a model.</span></div>
+            <div class="entry"><span class="num">3 of 3</span><span class="claim">planted accounting faults reported by the month-end close module, with sign-off withheld.</span><span class="scope">One made-up close pack with faults chosen by the people who built the module.</span></div>
+            <div class="entry"><span class="num">5</span><span class="claim">modules gave identical files on every repeat run.</span><span class="scope">Four runs each, six for one. Same sample every time; files under 20,000 bytes. Other modules did differ between runs.</span></div>
+            <div class="entry"><span class="num">17,074</span><span class="claim">gate checks on record across 225 runs. 19 ended in a refusal.</span><span class="scope">A count, not an accuracy figure: repeat runs on the same samples, experiments and stopped runs included.</span></div>
+            <div class="entry"><span class="num">397 / 397</span><span class="claim">self-checks of the lock library pass.</span><span class="scope">The library's own checks on made-up samples, run again on 29 November.</span></div>
+            <div class="entry"><span class="num">4 of 5</span><span class="claim">requests typed into the chat ended with a module run that cleared, 58 to 90 s from message to result.</span><span class="scope">One try each. One stopped at its first step. In three, the first reply wrongly said no module fitted before the right one was picked.</span></div>
+    </div>
+
+        <table class="compare modules">
+      <caption>Modules that cleared every step on a real run</caption>
+      <thead><tr><th>Module</th><th>Steps</th><th>Cleared runs on record</th><th>Run time</th></tr></thead>
+      <tbody>
+        <tr><td>Writing from notes</td><td class="num" data-label="Steps">112</td><td data-label="Cleared runs on record">5 test, 1 normal use. 2 stopped</td><td class="num" data-label="Run time">43–50 s</td></tr>
+        <tr><td>Inbox and task triage</td><td class="num" data-label="Steps">140</td><td data-label="Cleared runs on record">5 test, 2 normal use</td><td class="num" data-label="Run time">41–53 s</td></tr>
+        <tr><td>Financial analysis</td><td class="num" data-label="Steps">147</td><td data-label="Cleared runs on record">4 test, 1 normal use</td><td class="num" data-label="Run time">50–60 s</td></tr>
+        <tr><td>Month-end close</td><td class="num" data-label="Steps">96</td><td data-label="Cleared runs on record">4 test, 1 normal use</td><td class="num" data-label="Run time">28–43 s</td></tr>
+        <tr><td>Contractor payment totals</td><td class="num" data-label="Steps">44</td><td data-label="Cleared runs on record">3 test, 1 normal use</td><td class="num" data-label="Run time">15–28 s</td></tr>
+        <tr><td>Client profitability</td><td class="num" data-label="Steps">48</td><td data-label="Cleared runs on record">4 test, 1 normal use</td><td class="num" data-label="Run time">22–25 s</td></tr>
+        <tr><td>Program investigation from evidence</td><td class="num" data-label="Steps">135</td><td data-label="Cleared runs on record">3 test, 1 normal use</td><td class="num" data-label="Run time">60–79 s</td></tr>
+        <tr><td>Command-line interface design</td><td class="num" data-label="Steps">200</td><td data-label="Cleared runs on record">4 test</td><td class="num" data-label="Run time">66–82 s</td></tr>
+        <tr><td>System diagram from a description</td><td class="num" data-label="Steps">189</td><td data-label="Cleared runs on record">5 test. 2 stopped before a fix</td><td class="num" data-label="Run time">72–82 s</td></tr>
+        <tr><td>Clean-room specification</td><td class="num" data-label="Steps">163</td><td data-label="Cleared runs on record">3 test. 2 stopped before a fix</td><td class="num" data-label="Run time">59–63 s</td></tr>
+        <tr><td>Code explainer</td><td class="num" data-label="Steps">93</td><td data-label="Cleared runs on record">1 test</td><td class="num" data-label="Run time">189 s, before tuning</td></tr>
+      </tbody>
+    </table>
+    <p class="call muted">Cleared means every gate opened. It does not mean the output is right: one of these modules cleared every gate while dropping the note that qualified its headline figure. That fault and others are in the write-up.</p>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <h2>Change one character and the step fails.</h2>
+    <p class="lead">A module that quotes its source keeps each quoted line in a store with a fingerprint. Wherever a quote is pasted, a gate reads it back and compares it with the stored line and with the source. We took the files of a finished run and changed one character at a time.</p>
+        <table class="compare proofs" aria-label="One-character changes and what the gate said">
+      <thead><tr><th>What was changed</th><th>Writing module</th><th>Inbox module</th></tr></thead>
+      <tbody>
+        <tr><td>Nothing</td><td data-label="Writing module"><span class="v ok">Pass</span></td><td data-label="Inbox module"><span class="v ok">Pass</span></td></tr>
+        <tr><td>One character in a pasted quote</td><td data-label="Writing module"><span class="v no">Refused</span>: <span class="msg">“Pasted text is not the stored piece, byte for byte”</span></td><td data-label="Inbox module"><span class="v no">Refused</span>, same message</td></tr>
+        <tr><td>One character in the text the quote was pasted from</td><td data-label="Writing module"><span class="v no">Refused</span>: <span class="msg">“Pick id is not in the store”</span></td><td data-label="Inbox module"><span class="v no">Refused</span>: <span class="msg">“Pasted text is not the stored piece, byte for byte”</span></td></tr>
+        <tr><td>One character in the store</td><td data-label="Writing module"><span class="v no">Refused</span>: <span class="msg">“Piece store fingerprint does not match its own text”</span></td><td data-label="Inbox module"><span class="v no">Refused</span>, same message</td></tr>
+        <tr><td>One character in the source</td><td data-label="Writing module"><span class="v no">Refused</span>: <span class="msg">“Piece store was not made from this source”</span></td><td data-label="Inbox module"><span class="v no">Refused</span>, same message</td></tr>
+      </tbody>
+    </table>
+    <p class="call muted">What this does not show: that a quote was the right one to pick, or that reworded text kept its meaning. The lock proves a quote is the source’s own words. It proves nothing else.</p>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <h2>How it works.</h2>
+    <div class="props defs">
+      <div><h3>Rooms</h3><p>A room is where a model answers. It gets one small question, the few lines it needs, and a short list of allowed answers. It starts fresh every time and remembers nothing.</p></div>
+      <div><h3>Two kinds of gate</h3><p>An adversarial gate tries to refuse: it is a set of locks a room’s answer has to open before it counts. A transformational gate is a script that turns one thing into another: cut a file into lines, paste by id, count, join. No model marks its own work done.</p></div>
+      <div><h3>The quote lock</h3><p>A script cuts the source into pieces and fingerprints each one. Models point at pieces by id; scripts do the pasting. A read-back gate then proves that every pasted quote equals its stored piece, byte for byte.</p></div>
+      <div><h3>Need-to-know between steps</h3><p>A room sees what its question refers to and nothing else. It does not see the goal, the other rooms or the earlier attempts. Only checked results move forward.</p></div>
+      <div><h3>Scripts for everything deterministic</h3><p>Arithmetic, matching, sorting, copying and counting are scripts, never a model. In the 100-step writing module, 60 of the steps are scripts. In the financial analysis module every figure in the report is pasted from a script’s output.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <h2>Where it stands.</h2>
+    <div class="two">
+      <div class="panel now">
+        <h3>Today</h3>
+        <p>dungeonOS runs on the author’s own machines. There is no installer, and <b>the engine cannot be downloaded yet.</b></p>
+        <p class="muted">These runs used a local model. Nothing in them was sent to a cloud model.</p>
+      </div>
+      <div class="panel">
+        <h3>Next</h3>
+        <p>A one-machine preview for Windows 11 (through WSL2) and Linux with a 16 GB NVIDIA graphics card, targeted for mid-December 2026.</p>
+        <p class="muted">A target, not a promise. It waits on a licence check and on where it is published.</p>
+      </div>
+    </div>
+    <div class="holes">
+      <h3>What it does not do yet</h3>
+      <ul>
+        <li>Pathfinder, the part that builds a new path when no module fits, is unfinished. It will ship labelled alpha, with a switch to turn it off.</li>
+        <li>A passing gate proves what it checks, not that the work is good. Modules have cleared every gate with a wrong result; reading the outputs is what found it.</li>
+        <li>The chat front door works and has faults: wrong first replies, a slow greeting, and a result message that showed a raw file.</li>
+        <li>The engine’s own test suite does not pass clean on the test copy: 2,062 passed and 34 failed on 29 November. The same 34 fail before and after each of the day’s changes; they have not been sorted into real faults and tests that need a different setup.</li>
+        <li>Everything here is one model, one machine and one made-up sample per module. No real documents, no outside users, nobody else has repeated it.</li>
+        <li>Four of the eleven modules have never run in normal use, and two more have not cleared.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="gates">
+  <div class="wrap">
+    <h2>One part you can run today.</h2>
+    <p class="lead">The gates library is the lock code on its own: it checks that a quote an AI agent gives you is a real piece of the source, word for word. It is one Python file with no dependencies, a small command line, and a skill for Claude Code and Codex.</p>
+    <p class="call"><a class="btn btn-secondary" href="https://github.com/agentisekai/dungeonos-gates">Get the gates library</a></p>
+    <p class="status gates-note"><b>This is the gates library only. The dungeonOS engine is not available for download yet.</b></p>
+  </div>
+</section>
+
+<section id="credits" class="alt credits">
+  <div class="wrap">
+    <h2>Credits</h2>
+    <p class="lead">Some of the modules above stand on other people’s work. If yours is here without credit, or with the wrong credit, tell us and we’ll fix it.</p>
+    <table class="compare">
+      <thead><tr><th>Work</th><th>From</th><th>In these results</th></tr></thead>
+      <tbody>
+        <tr><td>Financial analysis and month-end close scripts</td><td data-label="From">Alireza Rezvani (<a href="https://github.com/alirezarezvani/claude-skills">alirezarezvani/claude-skills</a>, MIT)</td><td data-label="In these results">Seven scripts, run unmodified as script steps. They do the arithmetic of those two modules</td></tr>
+        <tr><td>Month-end close, contractor tracking and client profitability skills</td><td data-label="From"><a href="https://github.com/openaccountant/skills">openaccountant/skills</a> (MIT)</td><td data-label="In these results">Used as checklists of what each module should cover</td></tr>
+        <tr><td>The model</td><td data-label="From">gpt-oss:20b, an open-weight model, run locally</td><td data-label="In these results">Every model step in these runs</td></tr>
+        <tr><td>Rooms, gates, the quote lock</td><td data-label="From">agentIsekai</td><td data-label="In these results">The core of dungeonOS</td></tr>
+      </tbody>
+    </table>
+    <p class="call muted">The full list of credits is on the <a href="index.html#credits">home page</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/ruby-mark.svg" alt="" width="22" height="22">
+    <span>dungeonOS · © 2026 agentIsekai</span>
+    <nav class="f" aria-label="Footer"><a href="index.html">Home</a><a href="results.html">Results</a><a href="index.html#credits">Credits</a></nav>
+    <a class="r" href="mailto:agentisekai@gmail.com">agentisekai@gmail.com</a>
+    <p class="legal">Open-source engine, dual licensed: MIT and Apache-2.0.</p>
+  </div>
+</footer>
+
+<script>
+/* theme switch: follows the system until the visitor picks */
+const root=document.documentElement, tbtn=document.getElementById('theme');
+const sysDark=matchMedia('(prefers-color-scheme: dark)');
+const cur=()=>root.dataset.theme||(sysDark.matches?'dark':'light');
+const label=()=>tbtn.setAttribute('aria-label','Switch to '+(cur()==='dark'?'light':'dark')+' theme');
+tbtn.addEventListener('click',()=>{const t=cur()==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('ai-theme',t)}catch(e){};label();});
+sysDark.addEventListener('change',label); label();
+</script>
+</body>
+</html>

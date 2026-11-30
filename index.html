@@ -5,16 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dungeonOS · Stop rolling the dice with AI · by agentIsekai</title>
 <meta name="description" content="dungeonOS cuts AI work into sealed rooms. A small local model does one task per room, and a script it never sees decides whether the work moves on. Open source.">
-<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<link rel="canonical" href="https://agentisekai.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="agentIsekai">
+<meta property="og:url" content="https://agentisekai.com/">
 <meta property="og:title" content="dungeonOS · Stop rolling the dice with AI.">
 <meta property="og:description" content="One player, one task, one outcome. A script the model never sees decides whether the work moves forward.">
-<meta property="og:image" content="assets/og-card-1200x630.png">
+<meta property="og:image" content="https://agentisekai.com/assets/og-card-1200x630.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="dungeonOS by agentIsekai: Stop rolling the dice with AI.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dungeonOS · Stop rolling the dice with AI.">
+<meta name="twitter:description" content="One player, one task, one outcome. A script the model never sees decides whether the work moves forward.">
+<meta name="twitter:image" content="https://agentisekai.com/assets/og-card-1200x630.png">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBF6F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151318" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script>(function(){try{var t=localStorage.getItem('ai-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('ai-theme');document.documentElement.dataset.theme=(t==='light')?'light':'dark';}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +40,7 @@
 }
 :root,:root[data-theme=dark]{
   --bg:#151318; --bg2:#1A171D; --panel:#1E1B22; --frame:#100E13; --line:#2C2731; --line2:#3A3340;
-  --text:#FFF2E6; --body:#D9CCC3; --muted:#A89FA6; --accent:#FF7A6E; --pass:#4FB286; --fail:#FF7A6E;
+  --text:#FFF2E6; --body:#D9CCC3; --muted:#A89FA6; --accent:#FF5A4E; --pass:#4FB286; --fail:#FF7A6E;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
   --flip-bg:#FBF6F0; --flip-text:#151318; --flip-muted:#5D5560; --close-bg:#000;
   --show-dark:block; --show-light:none;
@@ -87,7 +101,7 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .btn:hover{transform:translateY(-1px);text-decoration:none}
 .btn:active{transform:translateY(0) scale(.98)}
 .btn-primary{background:var(--ruby);color:var(--ivory);box-shadow:0 1px 2px rgba(0,0,0,.2),0 6px 16px rgba(140,32,61,.22)}
-.btn-primary:hover{background:var(--ruby-hi)}
+.btn-primary:hover{background:var(--deep)}
 .btn-secondary{border-color:var(--line2);color:var(--text);background:transparent}
 .btn-secondary:hover{border-color:var(--text)}
 .btn-sm{min-height:40px;padding:0 16px;font-size:14px}
@@ -121,7 +135,7 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .state[data-s=fail]{color:var(--fail);border-color:color-mix(in srgb,var(--fail) 45%,transparent)}
 .state[data-s=run]{color:var(--text);border-color:var(--text)}
 .insp{padding:18px 22px;min-height:100%}
-.insp h3{font:600 14px var(--mono);margin-bottom:10px}
+.insp .t{font:600 14px var(--mono);margin:0 0 10px;color:var(--text)}
 .insp dl{margin:0;display:grid;grid-template-columns:64px 1fr;gap:4px 12px;font-size:13px}
 .insp dt{color:var(--muted)} .insp dd{margin:0;color:var(--body)}
 .insp .verdict{margin-top:12px;font-weight:700}
@@ -138,6 +152,7 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .odds table{width:100%;border-collapse:collapse;margin-top:24px;font-size:16px}
 .odds td{padding:10px 0;border-top:1px solid var(--line)}
 .odds td:last-child{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600}
+.odds td.txt{font-family:var(--sans);font-weight:600}
 .odds tr:last-child td{color:var(--accent);font-weight:600}
 
 /* ===== how: a path, not cards ===== */
@@ -163,19 +178,14 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .props p{color:var(--body)}
 .props .left b{color:var(--accent)}
 .sub{font-size:clamp(24px,2.6vw,32px);margin-top:88px}
-.psy{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
-.psy>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--shadow)}
 .psy-sum{margin-top:14px;border:2px solid var(--ruby);border-radius:10px;padding:16px 22px;color:var(--body)}
 .psy-sum b{color:var(--text)}
-.psy h3{margin-bottom:6px}
-.psy p{color:var(--body);font-size:15.5px}
 .loop{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:36px;font-size:17px;color:var(--body)}
 .loop b{color:var(--text);font-weight:600}
 .loop i{font-style:normal;color:var(--muted)}
 .pair{display:grid;grid-template-columns:1fr 1fr;margin-top:44px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
 .pair>div{padding:32px}
 .pair>div+div{border-left:1px solid var(--line)}
-.pair .who{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:10px}
 .pair h3{font-size:24px;margin-bottom:10px}
 .pair p{color:var(--body)}
 .ways{margin-top:32px;font-size:18px}
@@ -190,7 +200,7 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .early{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
 .early summary{cursor:pointer;font-weight:600;color:var(--muted);list-style:none;min-height:44px;display:flex;align-items:center;gap:10px}
 .early summary::-webkit-details-marker{display:none}
-.early summary:before{content:"+";font-family:var(--mono);color:var(--accent)}
+.early summary:before{content:"+";font-weight:700;color:var(--accent)}
 .early[open] summary:before{content:"−"}
 .early summary:hover{color:var(--text)}
 .early .ledger{margin-top:12px;border-top:0}
@@ -217,8 +227,6 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .panel.flip{background:var(--flip-bg);border-color:var(--flip-bg)}
 .panel.flip h3,.panel.flip p{color:var(--flip-text)}
 .panel.flip .muted{color:var(--flip-muted)}
-.panel .who{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:12px}
-.panel.flip .who{color:var(--ruby-hi)}
 
 /* ===== bet ===== */
 .bet{padding:140px 0}
@@ -227,14 +235,6 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .bet .thesis{margin:0 0 28px;font-size:clamp(20px,2.2vw,26px);font-weight:600;color:var(--accent);max-width:40ch}
 
 /* ===== pricing ===== */
-.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:48px}
-.tier{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px 22px;display:flex;flex-direction:column}
-.tier.pick{border-color:var(--ruby);box-shadow:var(--shadow)}
-.tier .name{font-weight:600}
-.tier .price{font:700 34px/1 var(--mono);margin:16px 0 4px;letter-spacing:-.03em}
-.tier .price small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
-.tier ul{margin:18px 0 24px;padding-left:18px;font-size:15px;color:var(--body);flex:1}
-.tier li+li{margin-top:6px}
 .prelaunch{margin-top:22px;font-size:15px;color:var(--muted)}
 
 /* ===== close: the brand moment ===== */
@@ -261,7 +261,6 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
   nav{display:none} .theme{margin-left:auto}
   .split,.two,.stackwrap{grid-template-columns:1fr;gap:48px}
   .hero-top{grid-template-columns:1fr} .hero-top .actions{justify-content:flex-start} .hero .fact{text-align:left}
-  .tiers,.psy{grid-template-columns:1fr 1fr}
   .entry{grid-template-columns:150px 1fr}
   .entry .scope{grid-column:2}
   .holes{grid-template-columns:1fr;gap:16px}
@@ -274,13 +273,60 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
   .stop{padding:0 0 32px 36px} .stop:before{top:6px}
   .pair{grid-template-columns:1fr} .pair>div+div{border-left:0;border-top:1px solid var(--line)}
   .entry{grid-template-columns:1fr;gap:6px} .entry .scope{grid-column:auto}
-  .tiers,.psy{grid-template-columns:1fr}
   .compare{font-size:15px}
   header .btn{display:none}
   .hero .actions .btn,.close .btn{width:100%}
   .close input{min-width:0;width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== shared by both pages ===== */
+.sr{position:absolute;left:-9999px}
+.compare{font-variant-numeric:tabular-nums}
+.compare caption{caption-side:top;text-align:left;font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--text);padding:0 0 18px}
+.compare td:first-child{color:var(--text);font-weight:500}
+.compare td:last-child{font-weight:400}
+.compare th{color:var(--muted);vertical-align:bottom}
+.compare td{color:var(--body)}
+.ledger+.compare{margin-top:72px}
+.defs{display:block;margin-top:44px;border-top:1px solid var(--text)}
+.defs>div{display:grid;grid-template-columns:260px minmax(0,66ch);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.defs h3{margin:0}
+.holes ul{max-width:72ch}
+.holes li+li{margin-top:12px}
+.sums{margin:18px 0 0;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font:500 13px/1.7 var(--mono);color:var(--body);white-space:pre-wrap;overflow-wrap:anywhere}
+.dl-state .panel{margin-top:36px}
+[data-release=pending] .dl-live,[data-release=live] .dl-pending{display:none}
+.dl-live .lead+.compare{margin-top:32px}
+.dl-live p+p{margin-top:16px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer .wrap{gap:10px 20px}
+footer nav.f{display:flex;gap:18px;margin:0;font-size:14px;font-weight:400}
+footer nav.f a{text-decoration:underline;background:none}
+footer .legal{width:100%;margin:0;font-size:13px}
+nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
+@media (max-width:1060px){
+  .defs>div{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  footer .r{margin-left:0;width:100%}
+  .compare,.compare tbody,.compare tr,.compare td,.compare caption{display:block;width:auto}
+  .compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .compare tbody{border-top:1px solid var(--text)}
+  .compare tr{padding:16px 0;border-bottom:1px solid var(--line)}
+  .compare td{padding:0;border:0}
+  .compare td:first-child{font-size:16px;font-weight:600;margin-bottom:8px}
+  .compare td[data-label]{margin-top:10px}
+  .compare td[data-label]:before{content:attr(data-label);display:block;font:500 13px/1.4 var(--sans);color:var(--muted);margin-bottom:1px}
+  .ledger+.compare{margin-top:56px}
+  .entry .num{white-space:normal}
+}
+.path.six{grid-template-columns:repeat(6,1fr)}
+.path.six .stop{padding-right:18px}
+.path.six .stop p{font-size:15px}
+@media (max-width:1060px){.path.six{grid-template-columns:repeat(3,1fr);row-gap:32px}.path.six:before{display:none}}
+@media (max-width:720px){.path.six{grid-template-columns:1fr;row-gap:0}.path.six:before{display:block}}
 </style>
 </head>
 <body>
@@ -293,7 +339,7 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
       <img class="only-light" src="assets/dungeonos-flat-light.svg" alt="dungeonOS" width="92" height="26">
     </a>
     <nav aria-label="Main">
-      <a href="#minds">What it is</a><a href="#how">How it works</a><a href="#receipts">Receipts</a><a href="#modules">Modules</a><a href="#designers">For designers</a><a href="#pricing">Pricing</a>
+      <a href="#minds">What it is</a><a href="#how">How it works</a><a href="#engine">Engine</a><a href="#receipts">Receipts</a><a href="results.html">Results</a><a href="#modules">Modules</a><a href="#designers">For designers</a><a href="#pricing">Pricing</a>
     </nav>
     <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -311,18 +357,18 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
     <img class="hero-mark only-light" src="assets/dungeonos-flat-light.svg" alt="dungeonOS" width="352" height="100">
     <h1>Stop rolling the dice with AI.</h1>
     <div class="hero-top">
-      <p class="lead"><b>dungeonOS is a bounded mind:</b> sandboxed, deterministically checked decisions that stack on top of each other, for a bloat-free result. It runs on machines you already own.</p>
+      <p class="lead"><b>dungeonOS is a bounded mind:</b> sandboxed, deterministically checked decisions that stack on top of each other, for a bloat-free result. A job is now an ordinary Python program, and it runs on machines you already own.</p>
       <div>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/agentisekai/dungeonOS">Get the open-source engine</a>
+          <a class="btn btn-primary" href="#download">Get the open-source engine</a>
           <a class="btn btn-secondary" href="#how">See how a room works</a>
         </div>
-        <p class="fact"><b>1,506 tests passed, 0 failed</b> on the 26 Nov build.</p>
+        <p class="fact"><b>2,257 engine tests pass</b>, with 34 known failures. <a href="#tested">Tested numbers, 30 Nov</a> · <a href="results.html">Results, 29 Nov</a></p>
       </div>
     </div>
 
     <div class="app" role="region" aria-label="A dungeonOS run checking a ledger. Select a room to see its card and gate.">
-      <div class="app-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">dsh run · ledger-check</span><button id="replay" type="button">Replay run</button></div>
+      <div class="app-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">dsh run · ledger-check · illustration</span><button id="replay" type="button">Replay run</button></div>
       <div class="app-body">
         <ul class="rooms" id="rooms">
           <li><button class="room" data-r="0" aria-pressed="false"><span class="id">R1</span><span>Read the ledger</span><span class="state" data-s="pass">PASS</span></button></li>
@@ -331,9 +377,64 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
           <li><button class="room" data-r="3" aria-pressed="false"><span class="id">R4</span><span>Recompute totals</span><span class="state" data-s="pass">PASS</span></button></li>
           <li><button class="room" data-r="4" aria-pressed="false"><span class="id">R5</span><span>Write the correction</span><span class="state" data-s="pass">PASS</span></button></li>
         </ul>
-        <div class="insp" id="insp" aria-live="polite"></div>
+        <div class="insp" id="insp" aria-live="off"></div>
       </div>
       <div class="app-foot"><span>Promoted <b id="c-ok">5</b></span><span>Rejected <b id="c-no">1</b></span><span>Wrong answers out <b>0</b></span></div>
+    </div>
+    <p class="status">An illustration of a run, modelled on the bookkeeping test. It is not a recorded run. Recorded runs are on the <a href="results.html">results page</a>.</p>
+  </div>
+</section>
+
+<section id="download" data-release="pending">
+  <div class="wrap">
+    <h2>Download the preview</h2>
+    <div class="dl-pending">
+      <p class="lead"><b>The preview release is not published yet.</b> The installers are built and are being checked. Join the waitlist below and you get the engine the day it opens.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="#join">Join the waitlist</a><a class="btn btn-secondary" href="#preview">See what is in it</a></div>
+    </div>
+    <div class="dl-live">
+      <p class="lead"><b>Experimental.</b> dungeonOS runs on your own machine, on your own model. You need <a href="https://ollama.com">Ollama</a> with a model; on Windows and Linux an NVIDIA card (tested with 16 GB).</p>
+      <table class="compare">
+        <thead><tr><th>System</th><th>File</th><th>Size</th></tr></thead>
+        <tbody>
+          <tr><td>Windows 11</td><td data-label="File"><a href="https://github.com/agentisekai/dungeonOS/releases/download/v0.1.0-preview.1/dungeonOS-0.1.0-preview.1-windows-x64-setup.exe">dungeonOS-0.1.0-preview.1-windows-x64-setup.exe</a></td><td data-label="Size">872 MB</td></tr>
+          <tr><td>Linux (Ubuntu 24.04)</td><td data-label="File"><a href="https://github.com/agentisekai/dungeonOS/releases/download/v0.1.0-preview.1/dungeonOS-preview-linux-x86_64.sh">dungeonOS-preview-linux-x86_64.sh</a></td><td data-label="Size">135 MB</td></tr>
+          <tr><td>macOS (Apple silicon)</td><td data-label="File"><a href="https://github.com/agentisekai/dungeonOS/releases/download/v0.1.0-preview.1/dungeonOS-preview-macos-arm64.sh">dungeonOS-preview-macos-arm64.sh</a></td><td data-label="Size">116 MB</td></tr>
+        </tbody>
+      </table>
+      <p><b>These files are not signed.</b> Windows will say the publisher is unknown. Before you run one, check its SHA-256 against the <a href="https://github.com/agentisekai/dungeonOS/releases/tag/v0.1.0-preview.1">release page</a>:</p>
+      <pre class="sums" tabindex="0">Windows  a5fbe47da9e17eec58dfaaa9d03b8c10f165bbeb5ed1481a736a66bd9e83e387
+Linux    73292d96b0039f218d1f0636fdf1459e9878070104194a2b51a2a99794d933dd
+macOS    c99996e901dc59ade629a1b6f3c96df131a586b115d37ba27d04dafd9d00c895</pre>
+      <p>The source is <a href="https://github.com/agentisekai/dungeonOS">on GitHub</a> under MIT or Apache-2.0, and it is exactly what the installers carry.</p>
+    </div>
+  </div>
+</section>
+
+<section id="preview">
+  <div class="wrap">
+    <h2>What's in the first preview.</h2>
+    <p class="lead">dungeonOS runs a job as many small steps and checks every step before its result may be used. You use it from Claude Code or Codex, through a plugin, or from the command line. By default everything runs on a model on your own machine.</p>
+    <div class="defs">
+      <div><h3>The plugin</h3><p>It makes the agent send a problem through the sealed rooms and lets a local model try first, instead of solving it itself. The agent steps in only where a room is refused, and picks the next path.</p></div>
+      <div><h3>The command line</h3><p><span class="mono">dungeonos run "request" --file material</span> does the same from a terminal. Pathfinder picks the route through the installed modules, a local model answers in the rooms, every gate decides, and the result comes back.</p></div>
+      <div><h3>Fifteen modules</h3><p>Writing &amp; Editing, Executive Assistant, Financial Analyst, Month-End Close, Contractor 1099 Tracking, Client Profitability, REA Investigation, Videogame Builder, Tax Prep, Three-Statement Tie-Out, Archify, Craft-Anything, Audit &amp; Bookkeeping, Accounting &amp; Finance and Web Site Builder. Each carries its credits and the licence of anything it builds on.</p></div>
+      <div><h3>Pathfinder</h3><p>It picks the route. When nothing installed fits, it drafts rooms and marks them untested. It is unfinished and will ship labelled alpha.</p></div>
+      <div><h3>Grill Me and To Tickets</h3><p>A question session that settles a plan, and the module that turns the plan into tickets. A preview: it works on made-up plans, its blockers are not always right on larger plans, and a reply can get stuck.</p></div>
+      <div><h3>Continue a refused run</h3><p>A refused room holds back only the rooms that depend on it, and a run can be continued from the room that failed. For a normal-use run this is proven in tests only.</p></div>
+      <div><h3>Your own model</h3><p>Which model or agent answers, which plans, and which a failed step is re-asked on are settings. Only the local Ollama route is proven.</p></div>
+      <div><h3>The gates library</h3><p>The lock code on its own: it checks that a quote an AI agent gives you is a real piece of the source, word for word. One Python file with no dependencies, a small command line, and a skill for Claude Code and Codex. <a href="https://github.com/agentisekai/dungeonos-gates">Available today on GitHub</a>.</p></div>
+    </div>
+    <div class="holes">
+      <h3>Known issues in the preview</h3>
+      <ul>
+        <li>Tested on one Windows 11 laptop with a 16 GB NVIDIA card and one Mac mini. Nobody outside has run it.</li>
+        <li>The installers are not signed.</li>
+        <li>Writing &amp; Editing and Videogame Builder each stopped once on earlier builds and cleared when run again. Writing &amp; Editing sometimes copies its notes word for word and the paragraph check refuses it.</li>
+        <li>Accounting &amp; Finance gives three entries of its sample a wrong category that nothing flags. Web Site Builder can leave one visitor line off the page.</li>
+        <li>Archify and Craft-Anything have no certified normal-use run yet.</li>
+        <li>The engine's own test suite is not published and does not pass clean.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -351,7 +452,7 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
       <table aria-label="Chance the whole job is right">
         <tr><td>70 steps</td><td>49%</td></tr>
         <tr><td>100 steps</td><td>37%</td></tr>
-        <tr><td>dungeonOS</td><td>wrong steps stay in their room</td></tr>
+        <tr><td>dungeonOS</td><td class="txt">wrong steps stay in their room</td></tr>
       </table>
     </div>
   </div>
@@ -385,7 +486,7 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
     </div>
     <h3 class="sub">Psychology 101 for a model.</h3>
     <p class="lead" style="margin-top:12px">Id, ego and super-ego. The bounded mind is all three, working together.</p>
-    <div class="psy">
+    <div class="defs">
       <div><h3>Id</h3><p>The agent. Raw drive: fast, impulsive, eager to please, happy to make things up.</p></div>
       <div><h3>Ego</h3><p>The instructions and materials. The task, the files and the tools: what the agent knows and works with.</p></div>
       <div><h3>Super-ego</h3><p>The sandbox and the gate. Filters out what doesn't belong: the outside world going in, wrong answers coming out.</p></div>
@@ -411,24 +512,100 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
 </section>
 
 
+<section id="engine">
+  <div class="wrap">
+    <h2>A job is a Python program.</h2>
+    <p class="lead">dungeonOS runs a job as many small steps. A <b>transform</b> is a script that does one exact thing. A <b>room</b> is one closed question to a small local model. Every answer is checked by a <b>gate</b> made of <b>locks</b> before anyone else may read it. Each step runs in its own sandbox, and everything it read and wrote is recorded.</p>
+
+    <h3 class="sub">The language</h3>
+    <div class="defs">
+      <div><h3>A plain Python file</h3><p><span class="mono">@room</span> is a typed call to a model. <span class="mono">@transform</span> is a typed call to a script. Plain Python decides what runs next: <span class="mono">if</span>, <span class="mono">for</span>, functions.</p></div>
+      <div><h3>Typed in, typed out</h3><p>Inputs and outputs are frozen dataclasses. A wrong type is refused before or after the room, never passed on.</p></div>
+      <div><h3>A refused room is a value</h3><p>It is not a crash. The program sees the refusal and decides what to do next.</p></div>
+      <div><h3>Rooms side by side</h3><p><span class="mono">wave([...])</span> sends independent rooms together, and they run side by side.</p></div>
+      <div><h3>A group, or a whole module</h3><p><span class="mono">run_quest</span>, <span class="mono">run_module</span> and <span class="mono">walk</span> run a group of rooms that belong together, or a whole module, from a program.</p></div>
+      <div><h3>Rooms made up as it runs</h3><p>A room's name, its question and its lock can be built from an earlier answer while the program runs.</p></div>
+      <div><h3>Two forms</h3><p>A program whose calls run rooms, and a program that declares the whole map. The engine runs both. All 22 installed modules in the test engine exist as Python programs.</p></div>
+    </div>
+
+    <h3 class="sub">The engine</h3>
+    <div class="defs">
+      <div><h3>One open run per program</h3><p>The program is admitted once, then every call feeds its rooms into the same run. One job, one event record, one database, one ledger for the whole program.</p></div>
+      <div><h3>Every room gets the same care</h3><p>Its own sandbox, taken from standing "hot rooms". Its own gate, run in a sealed step. A self-test of the gate before it is trusted. Fingerprints of what went in and what came out.</p></div>
+      <div><h3>The ladder</h3><p>A refused model room is asked a second time with what the check said, then handed to a larger model, "player 2".</p></div>
+      <div><h3>Unobstructed rooms finish</h3><p>A refused room holds back only the rooms that read from it. The call hands back what cleared together with the refusal.</p></div>
+      <div><h3>Straight from the database</h3><p>A room reads an earlier room's verified result straight from the database. No copies in between.</p></div>
+      <div><h3>A bounded queue</h3><p>A fast loop cannot flood the model or the sandboxes.</p></div>
+      <div><h3>Off by default</h3><p>Every new part sits behind a setting. With the setting absent, the engine behaves as before.</p></div>
+    </div>
+
+    <h3 class="sub">What you can show afterwards</h3>
+    <div class="defs">
+      <div><h3>The level store</h3><p>One cell per output, and exactly one writer per cell. A cell is written once and never changed. An output is stored only with the receipt of a gate that opened, and a room can read only the cells it is named a reader of.</p></div>
+      <div><h3>The ledger</h3><p>Every room, with six identity fingerprints: its page, its lock, its script, its executor, its inputs and the engine it ran on. Plus the fingerprints of what it wrote.</p></div>
+      <div><h3>The event record</h3><p>Every attempt, every gate verdict, every second ask.</p></div>
+      <div><h3>The map of what ran</h3><p>Every room and every door between rooms, saved as a level you can open.</p></div>
+      <div><h3>Failed attempts</h3><p>A refused answer is kept apart as a failed attempt. It is never kept as a result.</p></div>
+    </div>
+
+    <h3 class="sub">How one program runs</h3>
+    <p class="lead" style="margin-top:12px">Your program calls the program door, a local-only HTTP door. One call is one room, a wave, a quest or a module. The door admits the program once, into one open run. Then, for every room fed in:</p>
+    <div class="path six">
+      <div class="stop"><h3>Write</h3><p>The room's card and sealed gate files are written.</p></div>
+      <div class="stop"><h3>Self-test</h3><p>The gate tests itself. A remembered proof is reused.</p></div>
+      <div class="stop"><h3>Fingerprint</h3><p>Fingerprints are taken and the output cells are declared.</p></div>
+      <div class="stop"><h3>Run</h3><p>The room runs in its own sandbox, as a script or a model.</p></div>
+      <div class="stop"><h3>Judge</h3><p>The gate judges the answer. A refusal goes to the ladder.</p></div>
+      <div class="stop"><h3>Record</h3><p>The verified output goes to its cell, with its events and ledger row.</p></div>
+    </div>
+    <p class="call">The typed result goes back to the program, and Python decides what runs next. At the end of the program the run is drained, the database is sealed and checked, and the ledger, the report and the map are written. The program, the library and the engine are Python. A room never sees the program: it sees only the files it declared. <b>The model never decides what runs next. The program does.</b></p>
+  </div>
+</section>
+
+<section id="tested" class="alt">
+  <div class="wrap">
+    <h2>Tested, with the scope beside each number.</h2>
+    <p class="lead">One job: the Writing &amp; Editing module, 112 rooms, one memo from a page of notes. All 112 rooms cleared each way it was run. Test runs on the Dell, 30 November 2026, one machine, one small model.</p>
+    <div class="ledger">
+      <div class="entry"><span class="num">86.6 s</span><span class="claim">for the job as a declared program, run whole.</span><span class="scope">1 engine run, 112 sandboxed attempts, 112 gates.</span></div>
+      <div class="entry"><span class="num">80.5 s</span><span class="claim">for the job as a calling program, the whole module in one call.</span><span class="scope">1 engine run, 113 sandboxed attempts (112 and the opening room), 113 gates. An open run.</span></div>
+      <div class="entry"><span class="num">77.3 s</span><span class="claim">for 112 calls, every room its own call, each called as soon as it was ready.</span><span class="scope">1 engine run, 113 sandboxed attempts, 113 gates. An open run.</span></div>
+      <div class="entry"><span class="num">0.02 s</span><span class="claim">of engine overhead per call inside an open run, about.</span><span class="scope">Before the open run, every call was its own engine run and cost about 2.5 s on top of the room.</span></div>
+      <div class="entry"><span class="num">6.4 s</span><span class="claim">for eight model rooms sent as one wave. One by one they took 16.8 s.</span><span class="scope">The same eight rooms.</span></div>
+      <div class="entry"><span class="num">0</span><span class="claim">mismatches between the files and the database, across 116 cells and 346 named readers.</span><span class="scope">The database of one run.</span></div>
+      <div class="entry"><span class="num">2,257</span><span class="claim">engine tests pass. 34 known failures, unrelated to this work, none of them new.</span><span class="scope">The engine's own suite, 30 Nov. Not a clean pass.</span></div>
+      <div class="entry"><span class="num">19</span><span class="claim">script tests of the new parts pass: 13 for the library, 6 for the database.</span><span class="scope">Tests of the parts above, not of the whole engine.</span></div>
+    </div>
+    <div class="holes">
+      <h3>What this does not show</h3>
+      <ul>
+        <li>These are test runs on one machine with one small model.</li>
+        <li>The open run is a Test run, not yet normal use.</li>
+        <li>A run cut off by an engine stop cannot be continued.</li>
+        <li>Nothing was measured past 113 rooms in one run.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="receipts">
   <div class="wrap">
-    <h2>Every number comes with its scope.</h2>
-    <p class="lead">dungeonOS today is a local beta: a builder for desktop and phone, a live service, and a test suite that runs on every change. Where it started, and what isn't proven yet, are right underneath.</p>
+    <h2>Earlier receipts, with their scope.</h2>
+    <p class="lead">dungeonOS today is a local beta: a builder for desktop and phone, a live service, and a test suite that runs on every change. Where it started, and what isn't proven yet, are right underneath. The newest run records are on the <a href="results.html">results page</a>.</p>
     <div class="ledger">
       <div class="entry"><span class="num">1,506</span><span class="claim">automated tests passed, zero failed, on the 26 Nov build that merged the bounded-mind and Pathfinder work.</span><span class="scope">26 Nov 2026. The full coordinator suite stood at 1,425 passed, 0 failed the same day.</span></div>
-      <div class="entry"><span class="num">39</span><span class="claim">packages in the offline install. Test → Use works end to end on desktop and phone.</span><span class="scope">Downloads are checked against the gates before you get them.</span></div>
+      <div class="entry"><span class="num">39</span><span class="claim">packages in the offline install. Test → Use works end to end on desktop and phone.</span><span class="scope">Local beta. Evidence that it runs, not proof that every module is competent.</span></div>
       <div class="entry"><span class="num">3 of 3</span><span class="claim">public skills turned into dungeons by a frontier model, then run correctly by a 4B local model.</span><span class="scope">27 Nov, test harness on made-up inputs; not in the product yet.</span></div>
-      <div class="entry"><span class="num">600</span><span class="claim">parallel calls to the live service, all answered.</span><span class="scope">One burst, 26 Nov.</span></div>
+      <div class="entry"><span class="num">600</span><span class="claim">parallel calls to the live service, all answered.</span><span class="scope">One burst on the live service.</span></div>
       <div class="entry"><span class="num">4,572</span><span class="claim">rooms inspected in the module audit.</span><span class="scope">Inspected, not yet reviewed or qualified.</span></div>
     </div>
     <details class="early">
-      <summary>Where it started, ten days ago</summary>
+      <summary>Where it started, 18 to 22 November</summary>
       <div class="ledger">
-        <div class="entry"><span class="num">8 / 0</span><span class="claim">illegal chess moves tried by a small model, and played.</span><span class="scope">18 Nov, one game. The gate blocked every one.</span></div>
-        <div class="entry"><span class="num">17 → 29</span><span class="claim">ledgers right out of 30. Same small model; we changed the room.</span><span class="scope">19 Nov, made-up ledgers.</span></div>
-        <div class="entry"><span class="num">0 of 360</span><span class="claim">wrong answers got out, across two models and three room designs.</span><span class="scope">19 Nov, made-up ledgers.</span></div>
-        <div class="entry"><span class="num">4,746</span><span class="claim">recorded answers replayed through old and rebuilt gates, zero disagreements.</span><span class="scope">22 Nov.</span></div>
+        <div class="entry"><span class="num">8 / 0</span><span class="claim">illegal chess moves tried by a small model; none were played.</span><span class="scope">One game, one room per move. The model forfeited, out of lives.</span></div>
+        <div class="entry"><span class="num">17 → 29</span><span class="claim">ledgers right out of 30. Same small model; we changed the room.</span><span class="scope">gemma4 (7.5B), made-up ledgers. Scripts took the table and the arithmetic.</span></div>
+        <div class="entry"><span class="num">0 of 52</span><span class="claim">wrong answers tried got out, across 360 ledgers, two models and three room designs.</span><span class="scope">Made-up ledgers, recounted by a separate script. The same hand wrote the questions and the key.</span></div>
+        <div class="entry"><span class="num">4,746</span><span class="claim">recorded answers replayed through old and rebuilt gates, zero disagreements.</span><span class="scope">50 finished runs.</span></div>
       </div>
     </details>
     <div class="holes">
@@ -451,9 +628,9 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
     <table class="compare">
       <thead><tr><th></th><th>A skill</th><th>A dungeonOS module</th></tr></thead>
       <tbody>
-        <tr><td>What it is</td><td>A list of instructions a model might follow</td><td>Rooms with typed inputs and one output each</td></tr>
-        <tr><td>Who checks</td><td>The model that did the work</td><td>A gate per room, tested before the module may load</td></tr>
-        <tr><td>Every run</td><td>A little different</td><td>The same, on any model that clears the rooms</td></tr>
+        <tr><td>What it is</td><td data-label="A skill">A list of instructions a model might follow</td><td data-label="A dungeonOS module">Rooms with typed inputs and one output each</td></tr>
+        <tr><td>Who checks</td><td data-label="A skill">The model that did the work</td><td data-label="A dungeonOS module">A gate per room, tested before the module may load</td></tr>
+        <tr><td>Every run</td><td data-label="A skill">A little different</td><td data-label="A dungeonOS module">The same, on any model that clears the rooms</td></tr>
       </tbody>
     </table>
     <p class="call muted">The module format is built and tested. A public library is next.</p>
@@ -467,13 +644,13 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
     <table class="compare">
       <thead><tr><th>Game design skill</th><th>What it does in dungeonOS</th></tr></thead>
       <tbody>
-        <tr><td>Curation and restraint</td><td>One task per room. Scripts take what a model shouldn't do: the same small model went from 17 to 29 of 30.</td></tr>
-        <tr><td>Reading playtesters</td><td>The graveyard keeps every failed attempt, and outputs are read, not just verdicts.</td></tr>
-        <tr><td>Teaching without text</td><td>Help levels per room. A bare page got 18 of 40 right; the standard page got 36.</td></tr>
-        <tr><td>Defending against cheese</td><td>The red-team room: 12 leaks in 51 attacks, then 0 after hardening.</td></tr>
-        <tr><td>Systemic cohesion</td><td>Typed inputs and outputs, locked rooms, modules that snap together.</td></tr>
-        <tr><td>Fallbacks when players go off-script</td><td>The andon cord, break glass to a bigger model, rollback to the last checkpoint.</td></tr>
-        <tr><td>Long-form pacing</td><td>The bounded mind keeps state between clean turns; goldfish reviews start fresh; a paused dungeon costs nothing.</td></tr>
+        <tr><td>Curation and restraint</td><td data-label="What it does in dungeonOS">One task per room. Scripts take what a model shouldn't do: the same small model went from 17 to 29 of 30.</td></tr>
+        <tr><td>Reading playtesters</td><td data-label="What it does in dungeonOS">The graveyard keeps every failed attempt, and outputs are read, not just verdicts.</td></tr>
+        <tr><td>Teaching without text</td><td data-label="What it does in dungeonOS">Help levels per room. A bare page got 18 of 40 right; the standard page got 36.</td></tr>
+        <tr><td>Defending against cheese</td><td data-label="What it does in dungeonOS">The red-team room: 12 leaks in 51 attacks, then 0 after hardening.</td></tr>
+        <tr><td>Systemic cohesion</td><td data-label="What it does in dungeonOS">Typed inputs and outputs, locked rooms, modules that snap together.</td></tr>
+        <tr><td>Fallbacks when players go off-script</td><td data-label="What it does in dungeonOS">The andon cord, break glass to a bigger model, rollback to the last checkpoint.</td></tr>
+        <tr><td>Long-form pacing</td><td data-label="What it does in dungeonOS">The bounded mind keeps state between clean turns; goldfish reviews start fresh; a paused dungeon costs nothing.</td></tr>
       </tbody>
     </table>
     <p class="call">Level designers, quest writers, tabletop GMs: if you can design a dungeon a player can't break, come design one a model can't bluff.</p>
@@ -487,7 +664,7 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
       <div class="panel">
         <h3>For builders: your GPU is already on.</h3>
         <p>Run rooms on a desk-side machine with local models through Ollama. Bring your own model and mix models room by room. No cloud lock-in.</p>
-        <p class="muted">A paused dungeon burns nothing: no model runs between rooms, and every room starts from its card.</p>
+        <p class="muted">By design, a paused dungeon burns nothing: no model runs between rooms, and every room starts from its card.</p>
       </div>
       <div class="panel flip">
         <h3>For firms: AI work that stays in the building and shows its sources.</h3>
@@ -521,13 +698,17 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
 <section id="pricing">
   <div class="wrap">
     <h2>The engine is free. The cloud is optional.</h2>
-    <div class="tiers">
-      <div class="tier"><div class="name">Open source</div><div class="price">$0</div><div class="muted">forever</div><ul><li>The full dungeonOS engine</li><li>Local runners and sandboxes</li><li>Module format and spec</li><li>MIT and Apache-2.0 licences</li></ul><a class="btn btn-secondary btn-sm" href="https://github.com/agentisekai/dungeonOS/releases/tag/v0.1.0-preview.1">Download the preview</a></div>
-      <div class="tier pick"><div class="name">Pro</div><div class="price">$20<small>/mo</small></div><div class="muted">for builders</div><ul><li>Module and source-pack updates</li><li>Metered cloud model tokens</li></ul><a class="btn btn-primary btn-sm" href="#join">Join the waitlist</a></div>
-      <div class="tier"><div class="name">Max</div><div class="price">$100<small>/mo</small></div><div class="muted">for heavy runs</div><ul><li>Everything in Pro</li><li>Higher monthly token cap</li></ul><a class="btn btn-secondary btn-sm" href="#join">Join the waitlist</a></div>
-      <div class="tier"><div class="name">Ultra</div><div class="price">$200<small>/mo</small></div><div class="muted">for the biggest jobs</div><ul><li>Everything in Max</li><li>Highest monthly token cap</li></ul><a class="btn btn-secondary btn-sm" href="#join">Join the waitlist</a></div>
-      <div class="tier"><div class="name">Vault</div><div class="price">Pilot</div><div class="muted">for firms</div><ul><li>Privacy mode or on-premises</li><li>We cut your workflow into rooms with you</li><li>Your data never leaves</li></ul><a class="btn btn-secondary btn-sm" href="#join">Talk to us</a></div>
-    </div>
+    <table class="compare pricing">
+      <thead><tr><th>Plan</th><th>For</th><th>What it includes</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>Open source</td><td data-label="For">Everyone</td><td data-label="What it includes">The full dungeonOS engine, local runners and sandboxes, the module format and spec. MIT and Apache-2.0.</td><td data-label="Price">Free</td></tr>
+        <tr><td>Pro</td><td data-label="For">Builders</td><td data-label="What it includes">Module and source-pack updates. Metered cloud model tokens.</td><td data-label="Price">Set at launch</td></tr>
+        <tr><td>Max</td><td data-label="For">Heavy runs</td><td data-label="What it includes">Everything in Pro, with a higher monthly token cap.</td><td data-label="Price">Set at launch</td></tr>
+        <tr><td>Ultra</td><td data-label="For">The biggest jobs</td><td data-label="What it includes">Everything in Max, with the highest monthly token cap.</td><td data-label="Price">Set at launch</td></tr>
+        <tr><td>Vault</td><td data-label="For">Firms (pilot)</td><td data-label="What it includes">Privacy mode or on-premises. We cut your workflow into rooms with you. Your data never leaves.</td><td data-label="Price">Pilot</td></tr>
+      </tbody>
+    </table>
+    <div class="cta-row"><a class="btn btn-primary" href="#join">Join the waitlist</a><a class="btn btn-secondary" href="mailto:agentisekai@gmail.com?subject=Vault%20pilot">Talk to us about a Vault pilot</a></div>
     <p class="prelaunch">Pre-launch. The engine opens first; cloud plans open after it.</p>
   </div>
 </section>
@@ -537,10 +718,11 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
   <img class="close-flat only-light" src="assets/agent-isekai-flat-light.svg" alt="" width="403" height="100">
   <div class="wrap">
     <h2>Welcome to the other side.</h2>
-    <p class="lead">Be curious. Design the level. The engine is open now. Leave your address for one email when cloud plans start.</p>
-    <form id="wl">
-      <label for="em" style="position:absolute;left:-9999px">Email address</label>
-      <input id="em" type="email" placeholder="you@example.com" autocomplete="email" required>
+    <p class="lead">Be curious. Design the level. Get the engine the day it opens, and one email when cloud plans start.</p>
+    <form id="wl" novalidate>
+      <label for="em" class="sr">Email address</label>
+      <input id="em" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
       <button class="btn btn-primary" type="submit">Join the waitlist</button>
     </form>
     <p class="note" id="wl-note" role="status"></p>
@@ -554,10 +736,10 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
     <table class="compare">
       <thead><tr><th>Idea or skill</th><th>From</th><th>In dungeonOS</th></tr></thead>
       <tbody>
-        <tr><td>Elephant-Goldfish Model</td><td>Google, open source (<a href="https://github.com/google/elephant-goldfish-model">google/elephant-goldfish-model</a>, Apache-2.0)</td><td>Pathfinder's pathfinding and fresh-eyes testing modes</td></tr>
-        <tr><td>Grill Me and To-Tickets skills</td><td>Matt Pocock (<a href="https://github.com/mattpocock/skills">mattpocock/skills</a>)</td><td>Extended into restart-safe question sessions</td></tr>
-        <tr><td>Impeccable</td><td>Paul Bakaus (<a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a>, Apache-2.0)</td><td>The web design review module, and this site's design rules</td></tr>
-        <tr><td>Bounded mind, rooms and gates</td><td>agentIsekai</td><td>The core of dungeonOS</td></tr>
+        <tr><td>Elephant-Goldfish Model</td><td data-label="From">Google, open source (<a href="https://github.com/google/elephant-goldfish-model">google/elephant-goldfish-model</a>, Apache-2.0)</td><td data-label="In dungeonOS">Pathfinder's pathfinding and fresh-eyes testing modes</td></tr>
+        <tr><td>Grill Me and To-Tickets skills</td><td data-label="From">Matt Pocock (<a href="https://github.com/mattpocock/skills">mattpocock/skills</a>)</td><td data-label="In dungeonOS">Extended into restart-safe question sessions</td></tr>
+        <tr><td>Impeccable</td><td data-label="From">Paul Bakaus (<a href="https://github.com/pbakaus/impeccable">pbakaus/impeccable</a>, Apache-2.0)</td><td data-label="In dungeonOS">The web design review module, and this site's design rules</td></tr>
+        <tr><td>Bounded mind, rooms and gates</td><td data-label="From">agentIsekai</td><td data-label="In dungeonOS">The core of dungeonOS</td></tr>
       </tbody>
     </table>
   </div>
@@ -568,8 +750,10 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
 <footer>
   <div class="wrap">
     <img src="assets/ruby-mark.svg" alt="" width="22" height="22">
-    <span>dungeonOS by agentIsekai · © 2026</span>
+    <span>dungeonOS · © 2026 agentIsekai</span>
+    <nav class="f" aria-label="Footer"><a href="index.html">Home</a><a href="results.html">Results</a><a href="#credits">Credits</a></nav>
     <a class="r" href="mailto:agentisekai@gmail.com">agentisekai@gmail.com</a>
+    <p class="legal">Open-source engine, dual licensed: MIT and Apache-2.0.</p>
   </div>
 </footer>
 
@@ -595,7 +779,7 @@ const ok=document.getElementById('c-ok'), no=document.getElementById('c-no');
 function show(i,state){
   const r=R[i]; btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
   const v=state==='fail'?`<p class="verdict" style="color:var(--fail)">REJECTED · ${r.fail}</p>`:state==='run'?`<p class="verdict">Playing…</p>`:`<p class="verdict" style="color:var(--pass)">PASS · next door opens</p>${r.fail?`<p class="muted" style="margin-top:6px;font-size:12.5px">${r.fail}</p>`:''}`;
-  insp.innerHTML=`<h3>${r.t}</h3><dl><dt>Player</dt><dd>${r.by}</dd><dt>Card</dt><dd>${r.card}</dd><dt>Gate</dt><dd>${r.gate}</dd><dt>Output</dt><dd>${r.out}</dd></dl>${v}`;
+  insp.innerHTML=`<p class="t">${r.t}</p><dl><dt>Player</dt><dd>${r.by}</dd><dt>Card</dt><dd>${r.card}</dd><dt>Gate</dt><dd>${r.gate}</dd><dt>Output</dt><dd>${r.out}</dd></dl>${v}`;
 }
 function setState(i,s,txt){const el=btns[i].querySelector('.state');el.dataset.s=s;el.textContent=txt;}
 let timers=[];
@@ -610,13 +794,28 @@ function run(){
     else{setState(i,'pass',s==='pass2'?'PASS · 2nd life':'PASS');show(i,'pass');ok.textContent=++p;}
   },350+k*520)));
 }
-btns.forEach((b,i)=>b.addEventListener('click',()=>{timers.forEach(clearTimeout);timers=[];show(i,b.querySelector('.state').dataset.s==='fail'?'fail':'pass');}));
+btns.forEach((b,i)=>b.addEventListener('click',()=>{insp.setAttribute('aria-live','polite');timers.forEach(clearTimeout);timers=[];show(i,b.querySelector('.state').dataset.s==='fail'?'fail':'pass');}));
 document.getElementById('replay').addEventListener('click',run);
 show(2,'pass');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches) run();
 
-/* waitlist: not connected yet, says so honestly */
-document.getElementById('wl').addEventListener('submit',e=>{e.preventDefault();const a=document.getElementById('em').value;location.href='mailto:agentisekai@gmail.com?subject='+encodeURIComponent('dungeonOS waitlist')+'&body='+encodeURIComponent('Please add '+a+' to the dungeonOS waitlist.');document.getElementById('wl-note').textContent='Your mail app opens with the request. Send it to join.';});
+/* waitlist. Set WAITLIST_ENDPOINT to the address your chosen service gives you.
+   Served by functions/api/waitlist.js on Cloudflare Pages. When it is empty the form says honestly that nothing was sent. */
+const WAITLIST_ENDPOINT='/api/waitlist';
+const wl=document.getElementById('wl'), note=document.getElementById('wl-note');
+wl.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const em=document.getElementById('em');
+  if(!em.checkValidity()){note.textContent='Please enter a valid email address.';em.focus();return;}
+  if(wl.elements.company.value){return;}
+  if(!WAITLIST_ENDPOINT){note.textContent='The waitlist isn\u2019t connected yet. Nothing was sent.';return;}
+  note.textContent='Sending\u2026';
+  try{
+    const r=await fetch(WAITLIST_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:em.value,source:'agentisekai.com'})});
+    if(!r.ok)throw new Error(r.status);
+    wl.reset();note.textContent='You\u2019re on the list. Thank you.';
+  }catch(err){note.textContent='That did not go through. Email agentisekai@gmail.com and we will add you by hand.';}
+});
 </script>
 </body>
 </html>
