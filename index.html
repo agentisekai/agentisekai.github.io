@@ -669,7 +669,26 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
   </div>
 </section>
 
-<section class="bet alt">
+<section id="papers" class="alt">
+  <div class="wrap">
+    <h2>Concept papers &amp; what's next.</h2>
+    <p class="lead">Compiled and refined through iterative conversations with AI models, grounded in working local prototypes and tested deterministic gates—published as architectural RFCs by Lex Fox to gather critique and test what breaks.</p>
+    <img src="assets/paper1-dungeonos-architecture.png" alt="DungeonOS Containment Kernel Architecture: Raw Input, Presidio PII Gate, Execution Fog of War Room, Bounded Model Function, Deterministic Gates, SQLite State, ANDON Halt, and SMED Player Two Tag-In" width="2400" height="1350" style="width:100%;height:auto;margin:36px 0;display:block">
+    <table class="compare">
+      <thead><tr><th>Paper</th><th>Focus</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/agentisekai/dungeonOS/blob/main/docs/concept-papers/01-dungeonos-containment-kernel.md">1 · DungeonOS Containment Kernel</a></td><td data-label="Focus">Execution Fog of War, BMFs, 3 deterministic lock families, sealed evaluation, SMED Player Two, and Andon line-stops.</td><td data-label="Status">RFC · Local prototypes &amp; locks tested</td></tr>
+        <tr><td><a href="https://github.com/agentisekai/dungeonOS/blob/main/docs/concept-papers/02-bmfs-inside-the-app-creative-subprocesses.md">2 · BMFs Inside the App</a></td><td data-label="Focus">Embedding 0.5B–3B BMFs inside creative tools as subprocesses with Shaper Origin corrective envelopes, Andon auto-retract, MCP orchestration, and BYOK/BME.</td><td data-label="Status">RFC · Proposed integration</td></tr>
+        <tr><td><a href="https://github.com/agentisekai/dungeonOS/blob/main/docs/concept-papers/03-swarm-diffusion-pathfinder.md">3 · Swarm Diffusion &amp; Pathfinder</a></td><td data-label="Focus">0.5B–4B scouts on &lt;= 4 KB slices lifting Fog of War, Menu Picker with honest not_covered refusal, and SQLite FTS5 GraphRAG.</td><td data-label="Status">RFC · Core modules prototyped</td></tr>
+        <tr><td><a href="https://github.com/agentisekai/dungeonOS/blob/main/docs/concept-papers/04-bounded-mind-cognitive-architecture.md">4 · Bounded Mind</a></td><td data-label="Focus">Stateless single-turn agents, Chronicler/Librarian split, competing System 1 drives, salience decay, and Epistemic Fog of War.</td><td data-label="Status">RFC · Prototype &amp; scene tests</td></tr>
+      </tbody>
+    </table>
+    <p class="status"><strong>What needs testing next:</strong> 120 Hz stylus latency for embedded BMFs, &lt;= 4 KB scout recall ceilings, controlled gate ablations, polyglot stress runs, and 200-turn drive stability. Raw datasets and formal benchmark tables are omitted from these online RFCs.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="https://github.com/agentisekai/dungeonOS/blob/main/docs/concept-papers/README.md">Read the series &amp; roadmap</a></div>
+  </div>
+</section>
+
+<section class="bet">
   <div class="wrap">
     <p class="thesis">More data centers aren't the answer. Better systems and process design are.</p>
     <blockquote>Our bet: beat a data center with your old laptop.</blockquote>
@@ -733,7 +752,7 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
   <div class="wrap">
     <img src="assets/ruby-mark.svg" alt="" width="22" height="22">
     <span>dungeonOS · © 2026 agentIsekai</span>
-    <nav class="f" aria-label="Footer"><a href="index.html">Home</a><a href="results.html">Results</a><a href="#credits">Credits</a></nav>
+    <nav class="f" aria-label="Footer"><a href="index.html">Home</a><a href="results.html">Results</a><a href="#papers">Papers</a><a href="#credits">Credits</a></nav>
     <a class="r" href="mailto:agentisekai@gmail.com">agentisekai@gmail.com</a>
     <p class="legal">Open-source engine, dual licensed: MIT and Apache-2.0.</p>
   </div>
