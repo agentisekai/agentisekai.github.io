@@ -32,6 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+/* impeccable-disable overused-font, cream-palette -- Intentional agentIsekai brand tokens: Inter 400-700 and Paper #FBF6F0 light theme */
 /* ===== tokens: one set per theme ===== */
 :root{
   --sans:Inter,system-ui,sans-serif; --mono:'Source Code Pro',ui-monospace,Consolas,monospace;
@@ -42,6 +43,7 @@
   --bg:#151318; --bg2:#1A171D; --panel:#1E1B22; --frame:#100E13; --line:#2C2731; --line2:#3A3340;
   --text:#FFF2E6; --body:#D9CCC3; --muted:#A89FA6; --accent:#FF5A4E; --pass:#4FB286; --fail:#FF7A6E;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+  --btn-shadow:0 1px 2px rgba(0,0,0,.45),0 6px 16px rgba(0,0,0,.32);
   --flip-bg:#FBF6F0; --flip-text:#151318; --flip-muted:#5D5560; --close-bg:#000;
   --show-dark:block; --show-light:none;
 }
@@ -49,6 +51,7 @@
   --bg:#FBF6F0; --bg2:#F3E9DF; --panel:#FFFDFA; --frame:#FFFDFA; --line:#E4D6CB; --line2:#D6C5B8;
   --text:#151318; --body:#3D3740; --muted:#6B6270; --accent:#8C203D; --pass:#1F7A52; --fail:#A12A44;
   --shadow:0 1px 2px rgba(60,30,40,.06),0 12px 32px rgba(60,30,40,.08);
+  --btn-shadow:0 1px 2px rgba(21,19,24,.12),0 6px 16px rgba(21,19,24,.10);
   --flip-bg:#151318; --flip-text:#FFF2E6; --flip-muted:#A89FA6; --close-bg:#F3E9DF;
   --show-dark:none; --show-light:block;
 }}
@@ -56,14 +59,15 @@
   --bg:#FBF6F0; --bg2:#F3E9DF; --panel:#FFFDFA; --frame:#FFFDFA; --line:#E4D6CB; --line2:#D6C5B8;
   --text:#151318; --body:#3D3740; --muted:#6B6270; --accent:#8C203D; --pass:#1F7A52; --fail:#A12A44;
   --shadow:0 1px 2px rgba(60,30,40,.06),0 12px 32px rgba(60,30,40,.08);
+  --btn-shadow:0 1px 2px rgba(21,19,24,.12),0 6px 16px rgba(21,19,24,.10);
   --flip-bg:#151318; --flip-text:#FFF2E6; --flip-muted:#A89FA6; --close-bg:#F3E9DF;
   --show-dark:none; --show-light:block;
-}
+}}
 
 /* ===== base and browser surfaces ===== */
 *{box-sizing:border-box}
 html{scroll-padding-top:80px;scrollbar-color:var(--line2) var(--bg);accent-color:var(--ruby)}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;caret-color:var(--ruby)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;caret-color:var(--ruby)}
 ::selection{background:var(--ruby);color:var(--ivory)}
 :focus-visible{outline:2px solid var(--ruby);outline-offset:3px;border-radius:2px}
 a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -73,7 +77,7 @@ h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:20px}
 h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 p{margin:0;text-wrap:pretty}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
-.lead{font-size:19px;color:var(--body);max-width:62ch}
+.lead{font-size:19px;line-height:1.6;color:var(--body);max-width:56ch}
 .muted{color:var(--muted)}
 .num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 section{padding:120px 0}
@@ -100,7 +104,7 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font:600 16px/1 var(--sans);padding:0 22px;border-radius:6px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),background .2s,border-color .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-1px);text-decoration:none}
 .btn:active{transform:translateY(0) scale(.98)}
-.btn-primary{background:var(--ruby);color:var(--ivory);box-shadow:0 1px 2px rgba(0,0,0,.2),0 6px 16px rgba(140,32,61,.22)}
+.btn-primary{background:var(--ruby);color:var(--ivory);box-shadow:var(--btn-shadow)}
 .btn-primary:hover{background:var(--deep)}
 .btn-secondary{border-color:var(--line2);color:var(--text);background:transparent}
 .btn-secondary:hover{border-color:var(--text)}
@@ -163,16 +167,16 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .stop:last-child:before{background:var(--ruby)}
 .stop h3{margin-bottom:8px}
 .stop p{color:var(--body);font-size:16px}
-.door{margin-top:56px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.door{margin-top:56px;font-size:22px;line-height:1.5;font-weight:600;letter-spacing:-.01em}
 .door span{color:var(--accent)}
 
 /* ===== bounded minds ===== */
 .stackwrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:48px}
 .stack{display:flex;flex-direction:column;align-items:center;gap:10px}
-.blk{width:74%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 20px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;box-shadow:var(--shadow)}
+.blk{width:74%;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:14px 20px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .blk b{font-weight:600}
 .blk span{color:var(--muted);font-size:15px}
-.blk.top{border:2px solid var(--ruby);flex-direction:column}
+.blk.top{border:2px solid var(--ruby);flex-direction:column;box-shadow:var(--shadow)}
 .props{display:flex;flex-direction:column;gap:20px}
 .props h3{margin-bottom:4px}
 .props p{color:var(--body)}
@@ -188,8 +192,8 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .pair>div+div{border-left:1px solid var(--line)}
 .pair h3{font-size:24px;margin-bottom:10px}
 .pair p{color:var(--body)}
-.ways{margin-top:32px;font-size:18px}
-.status{margin-top:12px;font-size:14px;color:var(--muted)}
+.ways{margin-top:32px;font-size:18px;line-height:1.55}
+.status{margin-top:12px;font-size:14px;line-height:1.55;color:var(--muted);max-width:62ch}
 
 /* ===== receipts: a ledger ===== */
 .ledger{margin-top:48px;border-top:1px solid var(--text)}
@@ -216,7 +220,7 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .compare td{padding:16px 24px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .compare td:first-child{color:var(--muted)}
 .compare td:last-child{font-weight:500}
-.call{margin-top:36px;max-width:68ch;color:var(--body)}
+.call{margin-top:36px;max-width:56ch;color:var(--body)}
 
 /* ===== where it runs ===== */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
@@ -232,7 +236,7 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .bet{padding:140px 0}
 .bet blockquote{margin:0;font:700 clamp(36px,5.2vw,64px)/1.08 var(--sans);letter-spacing:-.035em;max-width:16ch}
 .bet p{margin-top:22px}
-.bet .thesis{margin:0 0 28px;font-size:clamp(20px,2.2vw,26px);font-weight:600;color:var(--accent);max-width:40ch}
+.bet .thesis{margin:0 0 28px;font-size:clamp(20px,2.2vw,26px);line-height:1.45;font-weight:600;color:var(--accent);max-width:36ch}
 
 /* ===== pricing ===== */
 .prelaunch{margin-top:22px;font-size:15px;color:var(--muted)}
@@ -246,7 +250,7 @@ nav a:hover{color:var(--text);background-size:100% 1px}
 .close form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 .close input{min-height:48px;background:var(--panel);border:1px solid var(--line2);border-radius:6px;color:var(--text);font:500 16px var(--sans);padding:0 16px;min-width:320px}
 .close input::placeholder{color:var(--muted)}
-.close input:focus{outline:none;border-color:var(--ruby);box-shadow:0 0 0 3px color-mix(in srgb,var(--ruby) 30%,transparent)}
+.close input:focus{border-color:var(--ruby);outline:2px solid var(--ruby);outline-offset:2px}
 .close .note{margin-top:14px;font-size:14px;color:var(--muted);min-height:1.6em}
 :root[data-theme=dark] .close h2,:root[data-theme=dark] .close .lead{color:var(--text)}
 
@@ -290,9 +294,9 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
 .compare td{color:var(--body)}
 .ledger+.compare{margin-top:72px}
 .defs{display:block;margin-top:44px;border-top:1px solid var(--text)}
-.defs>div{display:grid;grid-template-columns:260px minmax(0,66ch);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.defs>div{display:grid;grid-template-columns:260px minmax(0,52ch);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
 .defs h3{margin:0}
-.holes ul{max-width:72ch}
+.holes ul{max-width:56ch}
 .holes li+li{margin-top:12px}
 .sums{margin:18px 0 0;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font:500 13px/1.7 var(--mono);color:var(--body);white-space:pre-wrap;overflow-wrap:anywhere}
 .dl-state .panel{margin-top:36px}
@@ -327,6 +331,7 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
 .path.six .stop p{font-size:15px}
 @media (max-width:1060px){.path.six{grid-template-columns:repeat(3,1fr);row-gap:32px}.path.six:before{display:none}}
 @media (max-width:720px){.path.six{grid-template-columns:1fr;row-gap:0}.path.six:before{display:block}}
+.paper-arch{width:100%;height:auto;margin:36px 0;display:block}
 </style>
 </head>
 <body>
@@ -426,7 +431,7 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
     <div>
       <h2>You don't trust AI.</h2>
       <p class="lead">AI has a level design problem. On long work, the model that did the job is the one that tells you it's done. One growing session carries the whole project, and early decisions quietly fall out of it.</p>
-      <p class="lead">We don't try to make the model more careful. We stop a wrong step from counting.</p>
+      <p class="lead">Instead of asking the model to be more careful, dungeonOS stops a wrong step before its output can count.</p>
     </div>
     <div class="odds">
       <div class="big">99<span>%</span></div>
@@ -446,14 +451,14 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
     <p class="lead">dungeonOS is sandboxed, deterministically checked decisions that stack on top of each other, for a bloat-free result.</p>
     <div class="stackwrap">
       <div class="stack" aria-label="Decisions stacked: each one sandboxed, checked and locked, the result on top">
-        <div class="blk top"><b>Result</b><span>Only checked decisions. Nothing else.</span></div>
+        <div class="blk top"><b>Result</b><span>Built from checked decisions alone</span></div>
         <div class="blk" style="width:82%"><b>Decision 3</b><span>stands on 2</span></div>
         <div class="blk" style="width:91%"><b>Decision 2</b><span>stands on 1</span></div>
         <div class="blk" style="width:100%"><b>Decision 1</b><span>sandboxed · checked · locked</span></div>
       </div>
       <div class="props">
         <div><h3>Sandboxed</h3><p>Each decision is made in its own sealed room, by a fresh model that sees only what it needs.</p></div>
-        <div><h3>Checked</h3><p>A deterministic script decides, not another model. Same input, same verdict.</p></div>
+        <div><h3>Checked</h3><p>A deterministic script checks the output and gives the same verdict every time on the same input.</p></div>
         <div><h3>Stacked</h3><p>A passed decision is locked and becomes the ground the next one stands on.</p></div>
         <p class="left"><b>Left behind:</b> chat history, failed attempts, guesses. That's why there's no bloat.</p>
       </div>
@@ -463,7 +468,7 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
     <p class="lead" style="margin-top:12px">The Pathfinder and the Front Desk are both bounded minds. Their goal is an answer for you: a chat, a quick memory search, a status check, or something deeper.</p>
     <p class="loop"><b>Ask</b><i>→</i> questions go down the path <i>→</i> <b>Run</b> room by room, need-to-know <i>→</i> <b>Return</b> only the answered questions <i>→</i> <b>Remember</b> before the next clean turn</p>
     <div class="pair">
-      <div><h3>The bounded mind remembers</h3><p>It keeps curated state across a run: finished rooms, checkpoints, file hashes, what's next. A strict budget, no endless chat history.</p></div>
+      <div><h3>The bounded mind remembers</h3><p>It keeps curated state across a run (finished rooms, checkpoints, file hashes and what comes next) inside a fixed budget rather than a growing chat log.</p></div>
       <div><h3>The goldfish explores unfettered</h3><p>Fog of war: no history at all. Fresh eyes on one proposed step, with only what it needs to judge it.</p></div>
     </div>
     <h3 class="sub">Psychology 101 for a model.</h3>
@@ -487,9 +492,9 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
       <div class="stop"><h3>Plan</h3><p>Cut the goal into rooms. Write each room's gate first and test it on a good and a bad sample.</p></div>
       <div class="stop"><h3>Play</h3><p>A fresh, memoryless model wakes in an operating-system sandbox with its task, its files and nothing else.</p></div>
       <div class="stop"><h3>Gate</h3><p>A script it never saw checks the output in a second, offline sandbox. Same input, same verdict.</p></div>
-      <div class="stop"><h3>Advance or respawn</h3><p>Pass: the output is hashed, locked and opens the next room. Fail: lose a life, start clean.</p></div>
+      <div class="stop"><h3>Advance or respawn</h3><p>When a gate passes, the output is hashed, locked and opens the next room; when it fails, the room loses a life and starts clean.</p></div>
     </div>
-    <p class="door">No model marks its own work done. <span>The gate is the only door.</span></p>
+    <p class="door">Models never grade their own work; <span>every room exits through its gate.</span></p>
   </div>
 </section>
 
@@ -503,7 +508,7 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
     <div class="defs">
       <div><h3>A plain Python file</h3><p><span class="mono">@room</span> is a typed call to a model. <span class="mono">@transform</span> is a typed call to a script. Plain Python decides what runs next: <span class="mono">if</span>, <span class="mono">for</span>, functions.</p></div>
       <div><h3>Typed in, typed out</h3><p>Inputs and outputs are frozen dataclasses. A wrong type is refused before or after the room, never passed on.</p></div>
-      <div><h3>A refused room is a value</h3><p>It is not a crash. The program sees the refusal and decides what to do next.</p></div>
+      <div><h3>A refused room is a value</h3><p>Rather than crashing the run, a refusal comes back as a typed value so the program can branch on it.</p></div>
       <div><h3>Rooms side by side</h3><p><span class="mono">wave([...])</span> sends independent rooms together, and they run side by side.</p></div>
       <div><h3>A group, or a whole module</h3><p><span class="mono">run_quest</span>, <span class="mono">run_module</span> and <span class="mono">walk</span> run a group of rooms that belong together, or a whole module, from a program.</p></div>
       <div><h3>Rooms made up as it runs</h3><p>A room's name, its question and its lock can be built from an earlier answer while the program runs.</p></div>
@@ -516,7 +521,7 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
       <div><h3>Every room gets the same care</h3><p>Its own sandbox, taken from standing "hot rooms". Its own gate, run in a sealed step. A self-test of the gate before it is trusted. Fingerprints of what went in and what came out.</p></div>
       <div><h3>The ladder</h3><p>A refused model room is asked a second time with what the check said, then handed to a larger model, "player 2".</p></div>
       <div><h3>Unobstructed rooms finish</h3><p>A refused room holds back only the rooms that read from it. The call hands back what cleared together with the refusal.</p></div>
-      <div><h3>Straight from the database</h3><p>A room reads an earlier room's verified result straight from the database. No copies in between.</p></div>
+      <div><h3>Straight from the database</h3><p>Each room reads earlier verified results directly from the run database without intermediate file copies.</p></div>
       <div><h3>A bounded queue</h3><p>A fast loop cannot flood the model or the sandboxes.</p></div>
       <div><h3>Off by default</h3><p>Every new part sits behind a setting. With the setting absent, the engine behaves as before.</p></div>
     </div>
@@ -527,7 +532,7 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
       <div><h3>The ledger</h3><p>Every room, with six identity fingerprints: its page, its lock, its script, its executor, its inputs and the engine it ran on. Plus the fingerprints of what it wrote.</p></div>
       <div><h3>The event record</h3><p>Every attempt, every gate verdict, every second ask.</p></div>
       <div><h3>The map of what ran</h3><p>Every room and every door between rooms, saved as a level you can open.</p></div>
-      <div><h3>Failed attempts</h3><p>A refused answer is kept apart as a failed attempt. It is never kept as a result.</p></div>
+      <div><h3>Failed attempts</h3><p>Refused answers are recorded separately in the graveyard so they can be inspected without entering the result cells.</p></div>
     </div>
 
     <h3 class="sub">How one program runs</h3>
@@ -540,14 +545,14 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
       <div class="stop"><h3>Judge</h3><p>The gate judges the answer. A refusal goes to the ladder.</p></div>
       <div class="stop"><h3>Record</h3><p>The verified output goes to its cell, with its events and ledger row.</p></div>
     </div>
-    <p class="call">The typed result goes back to the program, and Python decides what runs next. At the end of the program the run is drained, the database is sealed and checked, and the ledger, the report and the map are written. The program, the library and the engine are Python. A room never sees the program: it sees only the files it declared. <b>The model never decides what runs next. The program does.</b></p>
+    <p class="call">The typed result goes back to the program, and Python decides what runs next. At the end of the program the run is drained, the database is sealed and checked, and the ledger, the report and the map are written. The program, the library and the engine are Python. A room sees only the files it declared, while <b>your Python program keeps full control over what runs next.</b></p>
   </div>
 </section>
 
 <section id="tested" class="alt">
   <div class="wrap">
     <h2>Tested, with the scope beside each number.</h2>
-    <p class="lead">One job: the Writing &amp; Editing module, 112 rooms, one memo from a page of notes. All 112 rooms cleared each way it was run. Test runs on the Dell, 30 November 2026, one machine, one small model.</p>
+    <p class="lead">One job: the Writing &amp; Editing module, 112 rooms, one memo from a page of notes. All 112 rooms cleared each way it was run. Test runs on 30 November 2026, one machine, one small model.</p>
     <div class="ledger">
       <div class="entry"><span class="num">86.6 s</span><span class="claim">for the job as a declared program, run whole.</span><span class="scope">1 engine run, 112 sandboxed attempts, 112 gates.</span></div>
       <div class="entry"><span class="num">80.5 s</span><span class="claim">for the job as a calling program, the whole module in one call.</span><span class="scope">1 engine run, 113 sandboxed attempts (112 and the opening room), 113 gates. An open run.</span></div>
@@ -645,7 +650,7 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
     <div class="two">
       <div class="panel">
         <h3>For builders: your GPU is already on.</h3>
-        <p>Run rooms on a desk-side machine with local models through Ollama. Bring your own model and mix models room by room. No cloud lock-in.</p>
+        <p>Run rooms on a desk-side machine with local models through Ollama, and mix models room by room without tying the workflow to one cloud vendor.</p>
         <p class="muted">By design, a paused dungeon burns nothing: no model runs between rooms, and every room starts from its card.</p>
       </div>
       <div class="panel flip">
@@ -665,15 +670,34 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
       <div class="panel"><h3>Better NPCs</h3><p>Characters that remember what matters, stay in role and can't be talked off-script. For games, for interview practice, and for training professionals on situations they'll meet for real.</p></div>
       <div class="panel"><h3>Competing minds for forecasting</h3><p>Several bounded minds, each pulled by a different System 1 influence, argue toward a forecast that the gates then check. For finance, politics and weather.</p></div>
     </div>
-    <p class="status">Ideas, not products. Nothing in this section is built or measured yet.</p>
+    <p class="status">Early exploration only: nothing in this section has been built or measured yet.</p>
   </div>
 </section>
 
-<section class="bet alt">
+<section id="papers" class="alt">
+  <div class="wrap">
+    <h2>Concept papers &amp; what's next.</h2>
+    <p class="lead">Compiled and refined through iterative conversations with AI models, grounded in working local prototypes and tested deterministic gates, and published as architectural RFCs by Lex Fox to gather critique and test what breaks.</p>
+    <img class="paper-arch" src="assets/paper1-dungeonos-architecture.png" alt="DungeonOS Containment Kernel Architecture: Raw Input, Presidio PII Gate, Execution Fog of War Room, Bounded Model Function, Deterministic Gates, SQLite State, ANDON Halt, and SMED Player Two Tag-In" width="2400" height="1350" loading="lazy" decoding="async">
+    <table class="compare">
+      <thead><tr><th>Paper</th><th>Focus</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/agentisekai/dungeonOS/blob/main/docs/concept-papers/01-dungeonos-containment-kernel.md">1 · DungeonOS Containment Kernel</a></td><td data-label="Focus">Execution Fog of War, BMFs, 3 deterministic lock families, sealed evaluation, SMED Player Two, and Andon line-stops.</td><td data-label="Status">RFC · Local prototypes &amp; locks tested</td></tr>
+        <tr><td><a href="https://github.com/agentisekai/dungeonOS/blob/main/docs/concept-papers/02-bmfs-inside-the-app-creative-subprocesses.md">2 · BMFs Inside the App</a></td><td data-label="Focus">Embedding 0.5B–3B BMFs inside creative tools as subprocesses with Shaper Origin corrective envelopes, Andon auto-retract, MCP orchestration, and BYOK/BME.</td><td data-label="Status">RFC · Proposed integration</td></tr>
+        <tr><td><a href="https://github.com/agentisekai/dungeonOS/blob/main/docs/concept-papers/03-swarm-diffusion-pathfinder.md">3 · Swarm Diffusion &amp; Pathfinder</a></td><td data-label="Focus">0.5B–4B scouts on &lt;= 4 KB slices lifting Fog of War, Menu Picker with honest not_covered refusal, and SQLite FTS5 GraphRAG.</td><td data-label="Status">RFC · Core modules prototyped</td></tr>
+        <tr><td><a href="https://github.com/agentisekai/dungeonOS/blob/main/docs/concept-papers/04-bounded-mind-cognitive-architecture.md">4 · Bounded Mind</a></td><td data-label="Focus">Stateless single-turn agents, Chronicler/Librarian split, competing System 1 drives, salience decay, and Epistemic Fog of War.</td><td data-label="Status">RFC · Prototype &amp; scene tests</td></tr>
+      </tbody>
+    </table>
+    <p class="status"><strong>What needs testing next:</strong> 120 Hz stylus latency for embedded BMFs, &lt;= 4 KB scout recall ceilings, controlled gate ablations, polyglot stress runs, and 200-turn drive stability. Raw datasets and formal benchmark tables are omitted from these online RFCs.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="https://github.com/agentisekai/dungeonOS/blob/main/docs/concept-papers/README.md">Read the series &amp; roadmap</a></div>
+  </div>
+</section>
+
+<section class="bet">
   <div class="wrap">
     <p class="thesis">More data centers aren't the answer. Better systems and process design are.</p>
     <blockquote>Our bet: beat a data center with your old laptop.</blockquote>
-    <p class="lead">A bet, not a result. We'll publish the run, either way.</p>
+    <p class="lead">That is an open bet rather than a finished benchmark, and we will publish the run either way.</p>
   </div>
 </section>
 
@@ -696,8 +720,8 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
 </section>
 
 <section class="close" id="join">
-  <img class="close-art only-dark" src="assets/hero.webp" alt="" width="2172" height="724">
-  <img class="close-flat only-light" src="assets/agent-isekai-flat-light.svg" alt="" width="403" height="100">
+  <img class="close-art only-dark" src="assets/hero.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+  <img class="close-flat only-light" src="assets/agent-isekai-flat-light.svg" alt="" width="403" height="100" loading="lazy" decoding="async">
   <div class="wrap">
     <h2>Welcome to the other side.</h2>
     <p class="lead">Be curious. Design the level. Get the engine the day it opens, and one email when cloud plans start.</p>
@@ -733,7 +757,7 @@ nav a[aria-current=page]{color:var(--text);background-size:100% 1px}
   <div class="wrap">
     <img src="assets/ruby-mark.svg" alt="" width="22" height="22">
     <span>dungeonOS · © 2026 agentIsekai</span>
-    <nav class="f" aria-label="Footer"><a href="index.html">Home</a><a href="results.html">Results</a><a href="#credits">Credits</a></nav>
+    <nav class="f" aria-label="Footer"><a href="index.html">Home</a><a href="results.html">Results</a><a href="#papers">Papers</a><a href="#credits">Credits</a></nav>
     <a class="r" href="mailto:agentisekai@gmail.com">agentisekai@gmail.com</a>
     <p class="legal">Open-source engine, dual licensed: MIT and Apache-2.0.</p>
   </div>
